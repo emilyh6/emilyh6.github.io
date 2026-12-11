@@ -1,16 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
-import { TRACKS, type Track } from '../lib/tracks';
+import { TRACK_LABELS, type Track } from '../lib/tracks';
 import { projectsForTrack, resolveForTrack } from '../lib/projects';
+import TrackNav from './TrackNav.astro';
 
-export function getStaticPaths() {
-  return TRACKS.map((track) => ({ params: { track } }));
-}
-
-const { track } = Astro.params as { track: Track };
+interface Props { track: Track }
+const { track } = Astro.props;
 const projects = projectsForTrack(await getCollection('projects'), track);
 ---
-<h1>{track}</h1>
+<TrackNav current={track} />
+<h1>{TRACK_LABELS[track]}</h1>
 <ul>
   {projects.map((p) => (
     <li>{p.data.title}: {resolveForTrack(p.data, track).blurb}</li>
