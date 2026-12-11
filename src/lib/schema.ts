@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 import { TRACKS, type Track } from './tracks';
 
 const track = z.enum(TRACKS)
+const httpUrl = z.url({ protocol: /^https?$/ });
 
 const trackOverride = z.object({
   blurb: z.string().optional(),
@@ -41,10 +42,10 @@ export const projectSchema = z
       .optional(),
     links: z
       .object({
-        play: z.string().url().optional(),
-        repo: z.string().url().optional(),
-        writeup: z.string().url().optional(),
-        site: z.string().url().optional(),
+        play: httpUrl.optional(),
+        repo: httpUrl.optional(),
+        writeup: httpUrl.optional(),
+        site: httpUrl.optional(),
       })
       .optional(),
   })
