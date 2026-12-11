@@ -1,0 +1,85 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import MediaEmbed from '../../components/MediaEmbed.astro';
+import { TRACK_LABELS } from '../../lib/tracks';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+// Only this project's own tracks are valid values for ?from=
+const backLabels = Object.fromEntries(
+  data.tracks.map((t) => [t, TRACK_LABELS[t]]),
+);
+const linkLabels = {
+  play: 'Play',
+  repo: 'Source code',
+  writeup: 'Write-up',
+  site: 'Live site',
+} as const;
+---
+<BaseLayout title={`${data.title} | Isabelle Young`} description={data.summary}>
+  <a
+    id="back-link"
+    href={`/${data.primaryTrack}`}
+    data-labels={JSON.stringify(backLabels)}
+  >
+    ← Back to {TRACK_LABELS[data.primaryTrack]}
+  </a>
+
+  <article>
+    <h1>{data.title}</h1>
+    <p>{data.period} · {data.role}</p>
+    <StatusBadge status={data.status} />
+    <p>{data.summary}</p>
+
+    {data.disclosure && <p><strong>Note:</strong> {data.disclosure}</p>}
+
+    <p>{data.stack.join(', ')}</p>
+
+    {data.links && (
+      <ul>
+        {(Object.keys(linkLabels) as (keyof typeof linkLabels)[]).map(
+          (key) =>
+            data.links?.[key] && (
+              <li>
+                <a href={data.links[key]} rel="noopener">{linkLabels[key]}</a>
+              </li>
+            ),
+        )}
+      </ul>
+    )}
+
+    <MediaEmbed media={data.media} title={data.title} />
+
+    {data.highlights.length > 0 && (
+      <ul>{data.highlights.map((h) => <li>{h}</li>)}</ul>
+    )}
+
+    <Content />
+  </article>
+</BaseLayout>
+
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('#back-link');
+  const from = new URLSearchParams(location.search).get('from');
+  if (back && from) {
+    const labels: Record<string, string> = JSON.parse(back.dataset.labels ?? '{}');
+    if (Object.prototype.hasOwnProperty.call(labels, from)) {
+      back.href = `/${from}`;
+      back.textContent = `← Back to ${labels[from]}`;
+    }
+  }
+</script>

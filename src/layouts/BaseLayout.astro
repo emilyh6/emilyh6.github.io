@@ -1,10 +1,11 @@
 ---
-interface Props { title: string; canonical?: string }
-const { title, canonical } = Astro.props;
+interface Props { title: string; canonical?: string; description?: string }
+const { title, canonical, description } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
+    {description && <meta name="description" content={description} />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>

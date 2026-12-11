@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import { TRACK_LABELS, type Track } from '../lib/tracks';
-import { projectsForTrack, resolveForTrack } from '../lib/projects';
+import { projectsForTrack } from '../lib/projects';
 import TrackNav from './TrackNav.astro';
+import ProjectCard from './ProjectCard.astro';
 
 interface Props { track: Track }
 const { track } = Astro.props;
@@ -10,8 +11,12 @@ const projects = projectsForTrack(await getCollection('projects'), track);
 ---
 <TrackNav current={track} />
 <h1>{TRACK_LABELS[track]}</h1>
-<ul>
-  {projects.map((p) => (
-    <li>{p.data.title}: {resolveForTrack(p.data, track).blurb}</li>
-  ))}
-</ul>
+{projects.length === 0 ? (
+  <p>No projects here yet.</p>
+) : (
+  <ul>
+    {projects.map((p) => (
+      <li><ProjectCard id={p.id} data={p.data} track={track} /></li>
+    ))}
+  </ul>
+)}
