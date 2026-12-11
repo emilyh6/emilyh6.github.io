@@ -1,0 +1,74 @@
+import { describe, it, expect } from 'vitest';
+import { projectSchema } from '../src/lib/schema';
+import { projectsForTrack, resolveForTrack } from '../src/lib/projects';
+
+const base = {
+  title: 'A', summary: 'sum', tracks: ['software'], primaryTrack: 'software',
+  tier: 'feature', status: 'complete', role: 'r', stack: ['x'],
+  date: '2026-01-01', period: 'Spring 2026',
+}
+const make = (id: string, over: Record<string, unknown> = {}) => ({
+  id,
+  data: projectSchema.parse({ ...base, title: id, ...over }),
+})
+
+describe('projectsForTrack', () => {
+  it('filters by track', () => {
+    const out = projectsForTrack(
+      [make('a'), make('b', { tracks: ['web'], primaryTrack: 'web' })],
+      'web',
+    )
+    expect(out.map((e) => e.id)).toEqual(['b']);
+  })
+
+  it('orders by tier', () => {
+    const out = projectsForTrack(
+      [make('min', { tier: 'minor' }), make('feat'), make('sec', { tier: 'secondary' })],
+      'software',
+    )
+    expect(out.map((e) => e.id)).toEqual(['feat', 'sec', 'min']);
+  })
+
+  it('lets a track weight override the tier', () => {
+    const out = projectsForTrack(
+      [make('feat'), make('min', { tier: 'minor', trackOverrides: { software: { weight: 1 } } })],
+      'software',
+    );
+    expect(out[0].id).toBe('min');
+  });
+
+  it('breaks ties by newest date, then does not mutate input', () => {
+    const input = [make('old', { date: '2024-01-01' }), make('new', { date: '2026-01-01' })]
+    const out = projectsForTrack(input, 'software')
+    expect(out.map((e) => e.id)).toEqual(['new', 'old'])
+    expect(input.map((e) => e.id)).toEqual(['old', 'new'])
+  })
+})
+
+describe('resolveForTrack', () => {
+  it('falls back to defaults and applies overrides', () => {
+    const { data } = make('a', {
+      tracks: ['software', 'web'],
+      highlights: ['h'],
+      trackOverrides: { web: { blurb: 'web blurb' } },
+    })
+    expect(resolveForTrack(data, 'software')).toEqual({ blurb: 'sum', highlights: ['h'] })
+    expect(resolveForTrack(data, 'web').blurb).toBe('web blurb')
+  })
+})
+
+describe('projectSchema', () => {
+  it('rejects primaryTrack outside tracks', () => {
+    expect(projectSchema.safeParse({ ...base, primaryTrack: 'web' }).success).toBe(false)
+  })
+  it('rejects an override for a track the project is not in', () => {
+    expect(
+      projectSchema.safeParse({ ...base, trackOverrides: { web: { weight: 1 } } }).success,
+    ).toBe(false)
+  })
+  it('rejects unknown override keys', () => {
+    expect(
+      projectSchema.safeParse({ ...base, trackOverrides: { qa: { weight: 1 } } }).success,
+    ).toBe(false)
+  })
+})

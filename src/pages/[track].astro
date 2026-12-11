@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrackView from '../components/TrackView.astro';
+import { TRACKS, TRACK_LABELS, type Track } from '../lib/tracks';
+
+export function getStaticPaths() {
+  return TRACKS.map((track) => ({ params: { track } }));
+}
+
+const { track } = Astro.params as { track: Track };
+---
+<BaseLayout title={`Emily Hsu | ${TRACK_LABELS[track]}`}>
+  <TrackView track={track} />
+</BaseLayout>
