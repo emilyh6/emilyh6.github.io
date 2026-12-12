@@ -1,0 +1,11 @@
+---
+import type { ProjectData } from '../lib/schema';
+interface Props { status: ProjectData['status'] }
+const labels = {
+  complete: 'Complete',
+  'in-progress': 'In progress',
+  'in-development': 'In development',
+} as const;
+const { status } = Astro.props;
+---
+<span class="badge" data-status={status}>{labels[status]}</span>

@@ -1,8 +1,8 @@
 ---
 title: The Paw
 summary: 2D top-down roguelite where upgrades come with balancing curses, built in Godot.
-tracks: [game-dev, software]
-primaryTrack: game-dev
+tracks: [game, software]
+primaryTrack: game
 tier: feature
 status: complete
 role: "Solo Developer"

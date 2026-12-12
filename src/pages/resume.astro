@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TRACKS, TRACK_LABELS } from '../lib/tracks';
+import { RESUMES } from '../lib/site';
+---
+<BaseLayout title="Resume | Emily Hsu" description="Resumes by career track">
+  <h1>Resume</h1>
+  <ul>
+    {TRACKS.map((t) => (
+      <li>
+        <a href={RESUMES[t]} type="application/pdf">
+          {TRACK_LABELS[t]} resume (PDF)
+        </a>
+        · <a href={`/${t}`}>{TRACK_LABELS[t]} projects</a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

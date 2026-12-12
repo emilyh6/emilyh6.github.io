@@ -1,0 +1,19 @@
+---
+import { SITE } from '../lib/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Resume' },
+];
+---
+<header>
+  <a href="/">{SITE.name}</a>
+  <nav aria-label="Main">
+    {links.map((l) => (
+      <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+        {l.label}
+      </a>
+    ))}
+  </nav>
+</header>

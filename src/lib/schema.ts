@@ -28,7 +28,7 @@ export const projectSchema = z
     trackOverrides: z
       .object({
         software: trackOverride.optional(),
-        'game-dev': trackOverride.optional(),
+        game: trackOverride.optional(),
         web: trackOverride.optional(),
       })
       .strict()
@@ -37,7 +37,9 @@ export const projectSchema = z
       .object({
         demo: z.string().optional(),
         video: z.string().optional(),
-        screenshots: z.array(z.string()).optional(),
+        screenshots: z
+          .array(z.object({ src: z.string(), alt: z.string() }))
+          .optional(),
       })
       .optional(),
     links: z
