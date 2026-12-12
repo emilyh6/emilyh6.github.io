@@ -14,7 +14,7 @@
     "test": "vitest run",
     "check:content": "node scripts/check-content.mjs",
     "test:e2e": "playwright test",
-    "lhci": "lhci autorun"
+    "lhci": "node scripts/lhci.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
