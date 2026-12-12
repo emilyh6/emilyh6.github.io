@@ -1,22 +1,26 @@
 ---
+import '../styles/global.css';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { DEFAULT_TRACK, type Track } from '../lib/tracks';
 
-interface Props { title: string; canonical?: string; description?: string }
-const { title, canonical, description } = Astro.props;
+interface Props { title: string; canonical?: string; description?: string; track?: Track }
+const { title, canonical, description, track = DEFAULT_TRACK } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-track={track}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     {canonical && <link rel="canonical" href={canonical} />}
     {description && <meta name="description" content={description} />}
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <SiteNav />
-    <main><slot /></main>
+    <main id="main" class="wrap"><slot /></main>
     <SiteFooter />
   </body>
 </html>

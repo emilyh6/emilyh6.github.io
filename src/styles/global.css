@@ -1,0 +1,220 @@
+/* ---------- tokens ---------- */
+:root {
+  color-scheme: light dark;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --text-xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+  --page: 72rem;
+  --measure: 68ch;
+
+  /* neutrals, light */
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --text: #1c1e22;
+  --muted: #565d6b;
+  --line: #dfe2e8;
+
+  /* derived from the per-track --hue */
+  --accent: oklch(0.5 0.17 var(--hue, 255));
+  --accent-soft: oklch(0.95 0.03 var(--hue, 255));
+  --on-accent: #fff;
+
+  /* per-track knobs, defaults */
+  --radius: 0.5rem;
+  --heading-font: var(--font-body);
+  --card-shadow: none;
+  --card-hover-shadow: 0 6px 18px -10px color-mix(in oklch, var(--text) 45%, transparent);
+  --hero-bg: linear-gradient(color-mix(in oklch, var(--accent) 12%, transparent) 1px, transparent 1px) 0 0 / 2rem 2rem,
+             linear-gradient(90deg, color-mix(in oklch, var(--accent) 12%, transparent) 1px, transparent 1px) 0 0 / 2rem 2rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121418;
+    --surface: #1a1d23;
+    --text: #eceef2;
+    --muted: #a2a9b6;
+    --line: #2c313a;
+    --accent: oklch(0.78 0.13 var(--hue, 255));
+    --accent-soft: oklch(0.27 0.05 var(--hue, 255));
+    --on-accent: #111;
+  }
+}
+
+/* ---------- per-track vibe: change only these blocks to restyle a track ---------- */
+html[data-track="software"] {
+  --hue: 255;
+  --radius: 0.375rem;
+  --card-shadow: inset 3px 0 0 var(--accent);
+  --card-hover-shadow: inset 3px 0 0 var(--accent),
+    0 6px 18px -10px color-mix(in oklch, var(--text) 45%, transparent);
+}
+
+html[data-track="game"] {
+  --hue: 320;
+  --radius: 0.25rem;
+  --heading-font: var(--font-mono);
+  --card-shadow: 4px 4px 0 var(--accent);
+  --card-hover-shadow: 6px 6px 0 var(--accent);
+  --hero-bg: repeating-conic-gradient(
+      color-mix(in oklch, var(--accent) 14%, transparent) 0% 25%, transparent 0% 50%
+    ) 0 0 / 2.5rem 2.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-track="game"] .card {
+    transition-timing-function: steps(3, end);
+    animation-timing-function: steps(4, end);
+  }
+}
+
+html[data-track="web"] {
+  --hue: 180;
+  --radius: 1rem;
+  --card-shadow: 0 10px 24px -14px var(--accent);
+  --card-hover-shadow: 0 16px 32px -14px var(--accent);
+  --hero-bg: radial-gradient(60rem 18rem at 85% -30%, var(--accent-soft), transparent);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-base) / 1.6 var(--font-body);
+}
+
+h1, h2, h3 { font-family: var(--heading-font); line-height: 1.15; }
+h1 { font-size: var(--text-xl); letter-spacing: -0.02em; margin: 0; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+img { max-width: 100%; height: auto; }
+
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--space-4); }
+
+.skip {
+  position: absolute; left: var(--space-3); top: -4rem; z-index: 10;
+  padding: 0.5rem 1rem; background: var(--accent); color: var(--on-accent);
+}
+.skip:focus { top: var(--space-3); }
+
+/* ---------- header / footer ---------- */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-footer { border-top: 1px solid var(--line); margin-top: var(--space-6); }
+.bar {
+  display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: center; justify-content: space-between; padding-block: var(--space-3);
+}
+.site-footer .bar { justify-content: flex-start; }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.site-nav { display: flex; gap: var(--space-4); }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a[aria-current="page"] {
+  color: var(--text); text-decoration: underline;
+  text-decoration-color: var(--accent); text-decoration-thickness: 2px;
+}
+
+/* ---------- track nav and hero ---------- */
+.track-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4); }
+.track-nav a {
+  padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text); text-decoration: none;
+}
+.track-nav a:hover { border-color: var(--accent); }
+.track-nav a[aria-current="page"] {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+
+.hero {
+  padding: var(--space-5) var(--space-4); margin-block: var(--space-4) var(--space-5);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--hero-bg), var(--surface);
+}
+.eyebrow {
+  margin: 0 0 var(--space-3); color: var(--accent);
+  font: 600 var(--text-sm) / 1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.lede { max-width: var(--measure); margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--text-lg); }
+
+/* ---------- track facts ----------*/
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); margin: var(--space-4) 0 0; }
+.facts div { display: flex; flex-direction: column-reverse; }
+.facts dd { margin: 0; font: 700 var(--text-lg) / 1 var(--heading-font); color: var(--accent); font-variant-numeric: tabular-nums; }
+.facts dt { max-width: 18ch; color: var(--muted); font-size: var(--text-sm); }
+
+/* ---------- cards ---------- */
+.card-grid {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+.card {
+  position: relative; height: 100%; display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-4); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--card-shadow);
+}
+.card h2 { margin: 0; font-size: var(--text-lg); }
+.card h2 a { color: var(--text); text-decoration: none; }
+.card h2 a::after { content: ""; position: absolute; inset: 0; } /* whole card is the link target */
+.card:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card p { margin: 0; }
+.card .meta { color: var(--muted); font-size: var(--text-sm); }
+.card ul:not(.chips) { margin: 0; padding-left: 1.1rem; }
+.card:hover { box-shadow: var(--card-hover-shadow); }
+
+.chips {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: auto 0 0;
+}
+.chips li {
+  padding: 0.3rem 0.5rem; border-radius: var(--radius);
+  background: var(--accent-soft); font: var(--text-sm) / 1 var(--font-mono);
+}
+
+.badge {
+  align-self: flex-start; padding: 0.3rem 0.55rem; border: 1px solid var(--accent);
+  border-radius: 999px; color: var(--accent); font: 600 var(--text-sm) / 1 var(--font-mono);
+}
+.badge[data-status="in-development"] { border-style: dashed; }
+
+/* ---------- project detail ---------- */
+.back { display: inline-block; margin-block: var(--space-4); color: var(--muted); }
+.project-head { margin-bottom: var(--space-4); }
+.project-head .meta { color: var(--muted); }
+.prose { max-width: var(--measure); }
+.prose :is(h2, h3) { margin-top: var(--space-5); }
+.embed {
+  display: block; width: 100%; aspect-ratio: 16 / 9; margin-block: var(--space-4);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+.shot { border: 1px solid var(--line); border-radius: var(--radius); margin-block: var(--space-3); }
+.link-list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; }
+.btn {
+  display: inline-block; padding: 0.55rem 1rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+}
+
+/* ---------- motion: opt-in only ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    animation: rise 0.45s ease both;
+    animation-delay: calc(min(var(--i, 0), 6) * 60ms);
+  }
+  .card:hover { transform: translateY(-2px); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+}

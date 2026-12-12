@@ -4,18 +4,20 @@ import type { Track } from '../lib/tracks';
 import { resolveForTrack } from '../lib/projects';
 import StatusBadge from './StatusBadge.astro';
 
-interface Props { id: string; data: ProjectData; track: Track }
-const { id, data, track } = Astro.props;
+interface Props { id: string; data: ProjectData; track: Track; index?: number }
+const { id, data, track, index = 0 } = Astro.props;
 const { blurb, highlights } = resolveForTrack(data, track);
 const href = `/projects/${id}?from=${track}`;
 ---
-<article>
+<article class="card" style={`--i:${index}`}>
   <h2><a href={href}>{data.title}</a></h2>
-  <p>{data.period} · {data.role}</p>
+  <p class="meta">{data.period} · {data.role}</p>
   {data.status !== 'complete' && <StatusBadge status={data.status} />}
   <p>{blurb}</p>
   {highlights.length > 0 && (
     <ul>{highlights.slice(0, 3).map((h) => <li>{h}</li>)}</ul>
   )}
-  <p>{data.stack.join(', ')}</p>
+  <ul class="chips" aria-label="Stack">
+    {data.stack.map((s) => <li>{s}</li>)}
+  </ul>
 </article>

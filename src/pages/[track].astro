@@ -9,6 +9,6 @@ export function getStaticPaths() {
 
 const { track } = Astro.params as { track: Track };
 ---
-<BaseLayout title={`Emily Hsu | ${TRACK_LABELS[track]}`}>
+<BaseLayout title={`Emily Hsu | ${TRACK_LABELS[track]}`} track={track}>
   <TrackView track={track} />
 </BaseLayout>

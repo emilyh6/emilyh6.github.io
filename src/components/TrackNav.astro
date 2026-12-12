@@ -3,7 +3,7 @@ import { TRACKS, TRACK_LABELS, type Track } from '../lib/tracks';
 interface Props { current: Track }
 const { current } = Astro.props;
 ---
-<nav aria-label="Career tracks">
+<nav aria-label="Career tracks" class="track-nav">
   {TRACKS.map((t) => (
     <a href={`/${t}`} aria-current={t === current ? 'page' : undefined}>
       {TRACK_LABELS[t]}

@@ -23,6 +23,7 @@ const { Content } = await render(entry);
 const backLabels = Object.fromEntries(
   data.tracks.map((t) => [t, TRACK_LABELS[t]]),
 );
+
 const linkLabels = {
   play: 'Play',
   repo: 'Source code',
@@ -30,9 +31,10 @@ const linkLabels = {
   site: 'Live site',
 } as const;
 ---
-<BaseLayout title={`${data.title} | Emily Hsu`} description={data.summary}>
+<BaseLayout title={`${data.title} | Emily Hsu`} track={data.primaryTrack} description={data.summary}>
   <a
     id="back-link"
+    class="back"
     href={`/${data.primaryTrack}`}
     data-labels={JSON.stringify(backLabels)}
   >
@@ -40,8 +42,8 @@ const linkLabels = {
   </a>
 
   <article>
-    <h1>{data.title}</h1>
-    <p>{data.period} · {data.role}</p>
+    <header class="project-head">{data.title}</header>
+    <p class="meta">{data.period} · {data.role}</p>
     <StatusBadge status={data.status} />
     <p>{data.summary}</p>
 
@@ -55,7 +57,7 @@ const linkLabels = {
           (key) =>
             data.links?.[key] && (
               <li>
-                <a href={data.links[key]} rel="noopener">{linkLabels[key]}</a>
+                <a class="btn" href={data.links[key]} rel="noopener">{linkLabels[key]}</a>
               </li>
             ),
         )}
@@ -68,7 +70,9 @@ const linkLabels = {
       <ul>{data.highlights.map((h) => <li>{h}</li>)}</ul>
     )}
 
-    <Content />
+    <div class="prose">
+        <Content />
+    </div>
   </article>
 </BaseLayout>
 
@@ -76,6 +80,7 @@ const linkLabels = {
   const back = document.querySelector<HTMLAnchorElement>('#back-link');
   const from = new URLSearchParams(location.search).get('from');
   if (back && from) {
+    document.documentElement.dataset.track = from;
     const labels: Record<string, string> = JSON.parse(back.dataset.labels ?? '{}');
     if (Object.prototype.hasOwnProperty.call(labels, from)) {
       back.href = `/${from}`;
