@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { projectSchema } from '../src/lib/schema';
 import { projectsForTrack, resolveForTrack } from '../src/lib/projects';
+import { z } from 'astro/zod';
+
+const schema = projectSchema({ image: () => z.custom<ImageMetadata>() });
 
 const base = {
   title: 'A', summary: 'sum', tracks: ['software'], primaryTrack: 'software',
@@ -9,7 +12,7 @@ const base = {
 }
 const make = (id: string, over: Record<string, unknown> = {}) => ({
   id,
-  data: projectSchema.parse({ ...base, title: id, ...over }),
+  data: schema.parse({ ...base, title: id, ...over }),
 })
 
 describe('projectsForTrack', () => {
@@ -59,16 +62,21 @@ describe('resolveForTrack', () => {
 
 describe('projectSchema', () => {
   it('rejects primaryTrack outside tracks', () => {
-    expect(projectSchema.safeParse({ ...base, primaryTrack: 'web' }).success).toBe(false)
+    expect(schema.safeParse({ ...base, primaryTrack: 'web' }).success).toBe(false)
   })
   it('rejects an override for a track the project is not in', () => {
     expect(
-      projectSchema.safeParse({ ...base, trackOverrides: { web: { weight: 1 } } }).success,
+      schema.safeParse({ ...base, trackOverrides: { web: { weight: 1 } } }).success,
     ).toBe(false)
   })
   it('rejects unknown override keys', () => {
     expect(
-      projectSchema.safeParse({ ...base, trackOverrides: { qa: { weight: 1 } } }).success,
+      schema.safeParse({ ...base, trackOverrides: { qa: { weight: 1 } } }).success,
     ).toBe(false)
+  })
+  it('requires alt text when a cover is present', () => {
+    const cover = { src: {} };
+    expect(schema.safeParse({ ...base, cover }).success).toBe(false);
+    expect(schema.safeParse({ ...base, cover: { ...cover, alt: 'x' } }).success).toBe(true);
   })
 })

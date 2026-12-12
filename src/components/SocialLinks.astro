@@ -1,0 +1,14 @@
+---
+import { SITE } from '../lib/site';
+
+const items = [
+  { label: 'GitHub', href: `${SITE.github}` },
+  { label: 'LinkedIn', href: `${SITE.linkedin}` }
+];
+if (SITE.email) items.push({ label: 'Email', href: `mailto:${SITE.email}` });
+---
+<ul class="link-list" aria-label="Profiles and contact">
+  {items.map((item) => (
+    <li><a class="btn btn--outline" href={item.href}>{item.label}</a></li>
+  ))}
+</ul>

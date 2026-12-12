@@ -1,7 +1,10 @@
 ---
 import { SITE } from '../lib/site';
+import SocialLinks from './SocialLinks.astro';
 ---
-<footer>
-  <a href={SITE.linkedin} rel="noopener">Contact me on LinkedIn</a>
-  <a href={SITE.github} rel="noopener">GitHub</a>
+<footer class="site-footer">
+  <div class="wrap bar">
+    <SocialLinks />
+    <a class="btn btn--outline" href={SITE.source}>Source</a>
+  </div>
 </footer>

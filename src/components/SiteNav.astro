@@ -7,13 +7,15 @@ const links = [
   { href: '/resume', label: 'Resume' },
 ];
 ---
-<header>
-  <a href="/">{SITE.name}</a>
-  <nav aria-label="Main">
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">{SITE.name}</a>
+    <nav class="site-nav" aria-label="Main">
     {links.map((l) => (
       <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
         {l.label}
       </a>
     ))}
-  </nav>
+    </nav>
+  </div>
 </header>
