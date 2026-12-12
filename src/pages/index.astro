@@ -1,10 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrackView from '../components/TrackView.astro';
-import { DEFAULT_TRACK } from '../lib/tracks';
+import { DEFAULT_TRACK, TRACK_HEADLINES, TRACK_LABELS } from '../lib/tracks';
+import { SITE } from '../lib/site';
 
-const canonical = new URL(`/${DEFAULT_TRACK}`, Astro.site).href;
+const canonical = new URL(`/${DEFAULT_TRACK}/`, Astro.site).href;
 ---
-<BaseLayout title="Emily Hsu | Portfolio" track={DEFAULT_TRACK} canonical={canonical}>
+<BaseLayout
+  title={`${SITE.name} | ${TRACK_LABELS[DEFAULT_TRACK]}`}
+  description={TRACK_HEADLINES[DEFAULT_TRACK]}
+  canonical={canonical}
+  track={DEFAULT_TRACK}
+>
   <TrackView track={DEFAULT_TRACK} />
 </BaseLayout>

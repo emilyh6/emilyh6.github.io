@@ -17,3 +17,10 @@ describe('SITE', () => {
     expect(SITE.linkedin.startsWith('https://')).toBe(true)
   })
 })
+
+describe('share assets', () => {
+  it('has the default share image and favicon', () => {
+    expect(existsSync(join('src/assets/og/default.png'))).toBe(true)
+    expect(existsSync(join('public/favicon.svg'))).toBe(true)
+  })
+})
