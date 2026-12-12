@@ -1,17 +1,22 @@
 ---
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
 interface Props { title: string; canonical?: string; description?: string }
 const { title, canonical, description } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    {description && <meta name="description" content={description} />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     {canonical && <link rel="canonical" href={canonical} />}
+    {description && <meta name="description" content={description} />}
   </head>
   <body>
-    <slot />
+    <SiteNav />
+    <main><slot /></main>
+    <SiteFooter />
   </body>
 </html>

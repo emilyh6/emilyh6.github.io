@@ -28,7 +28,7 @@ export const projectSchema = z
     trackOverrides: z
       .object({
         software: trackOverride.optional(),
-        'game-dev': trackOverride.optional(),
+        game: trackOverride.optional(),
         web: trackOverride.optional(),
       })
       .strict()
