@@ -338,6 +338,24 @@ img {
     box-shadow: var(--card-hover-shadow);
 }
 
+.card-cover {
+    width: calc(100% + var(--space-4) * 2);
+    margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-2);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.project-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-4);
+}
+
 .chips {
     list-style: none;
     display: flex;

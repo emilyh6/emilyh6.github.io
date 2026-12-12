@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { ProjectData } from '../lib/schema';
 interface Props { media: ProjectData['media']; title: string }
 const { media, title } = Astro.props;
@@ -23,5 +24,5 @@ const { media, title } = Astro.props;
   ></iframe>
 )}
 {media?.screenshots?.map((s) => (
-  <img class="shot" src={s.src} alt={s.alt} loading="lazy" />
+  <Image class="shot" src={s.src} alt={s.alt} width={1280} />
 ))}

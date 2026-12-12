@@ -4,7 +4,7 @@ import { projectSchema } from './lib/schema';
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
-  schema: projectSchema,
-})
+  schema: ({ image }) => projectSchema({ image }),
+});
 
-export const collections = { projects }
+export const collections = { projects };

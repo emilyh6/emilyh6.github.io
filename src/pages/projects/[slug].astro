@@ -1,13 +1,14 @@
 ---
-import type { InferGetStaticPropsType } from 'astro';
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
-import MediaEmbed from '../../components/MediaEmbed.astro';
-import { TRACK_LABELS } from '../../lib/tracks';
+import type { InferGetStaticPropsType } from "astro";
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import MediaEmbed from "../../components/MediaEmbed.astro";
+import { TRACK_LABELS } from "../../lib/tracks";
+import { Image } from "astro:assets";
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection("projects");
   return projects.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -19,19 +20,23 @@ const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
-// Only this project's own tracks are valid values for ?from=
 const backLabels = Object.fromEntries(
   data.tracks.map((t) => [t, TRACK_LABELS[t]]),
 );
 
 const linkLabels = {
-  play: 'Play',
-  repo: 'Source code',
-  writeup: 'Write-up',
-  site: 'Live site',
+  play: "Play",
+  repo: "Source code",
+  writeup: "Write-up",
+  site: "Live site",
 } as const;
 ---
-<BaseLayout title={`${data.title} | Emily Hsu`} track={data.primaryTrack} description={data.summary}>
+
+<BaseLayout
+  title={`${data.title} | Emily Hsu`}
+  track={data.primaryTrack}
+  description={data.summary}
+>
   <a
     id="back-link"
     class="back"
@@ -42,14 +47,32 @@ const linkLabels = {
   </a>
 
   <article>
-    <header class="project-head">{data.title}</header>
-    <p class="meta">{data.period} · {data.role}</p>
+    <header class="project-head">
+      {data.cover && (
+        <Image
+          class="project-cover"
+          src={data.cover.src}
+          alt={data.cover.alt}
+          width={1280}
+          height={720}
+          loading="eager"
+        />
+      )}
+      {data.title}
+    </header>
+    <p class="meta">
+      {data.period} · {data.role}
+    </p>
     <StatusBadge status={data.status} />
     <p>{data.summary}</p>
 
-    {data.disclosure && <p><strong>Note:</strong> {data.disclosure}</p>}
+    {data.disclosure && (
+      <p>
+        <strong>Note:</strong> {data.disclosure}
+      </p>
+    )}
 
-    <p>{data.stack.join(', ')}</p>
+    <p>{data.stack.join(", ")}</p>
 
     {data.links && (
       <ul>
@@ -57,7 +80,9 @@ const linkLabels = {
           (key) =>
             data.links?.[key] && (
               <li>
-                <a class="btn" href={data.links[key]} rel="noopener">{linkLabels[key]}</a>
+                <a class="btn" href={data.links[key]} rel="noopener">
+                  {linkLabels[key]}
+                </a>
               </li>
             ),
         )}
@@ -67,21 +92,27 @@ const linkLabels = {
     <MediaEmbed media={data.media} title={data.title} />
 
     {data.highlights.length > 0 && (
-      <ul>{data.highlights.map((h) => <li>{h}</li>)}</ul>
+      <ul>
+        {data.highlights.map((h) => (
+          <li>{h}</li>
+        ))}
+      </ul>
     )}
 
     <div class="prose">
-        <Content />
+      <Content />
     </div>
   </article>
 </BaseLayout>
 
 <script>
-  const back = document.querySelector<HTMLAnchorElement>('#back-link');
-  const from = new URLSearchParams(location.search).get('from');
+  const back = document.querySelector<HTMLAnchorElement>("#back-link");
+  const from = new URLSearchParams(location.search).get("from");
   if (back && from) {
     document.documentElement.dataset.track = from;
-    const labels: Record<string, string> = JSON.parse(back.dataset.labels ?? '{}');
+    const labels: Record<string, string> = JSON.parse(
+      back.dataset.labels ?? "{}",
+    );
     if (Object.prototype.hasOwnProperty.call(labels, from)) {
       back.href = `/${from}`;
       back.textContent = `← Back to ${labels[from]}`;
