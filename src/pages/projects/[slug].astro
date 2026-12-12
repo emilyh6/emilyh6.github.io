@@ -6,6 +6,7 @@ import StatusBadge from "../../components/StatusBadge.astro";
 import MediaEmbed from "../../components/MediaEmbed.astro";
 import { TRACK_LABELS } from "../../lib/tracks";
 import { Image } from "astro:assets";
+import { SITE } from "../../lib/site";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -33,9 +34,11 @@ const linkLabels = {
 ---
 
 <BaseLayout
-  title={`${data.title} | Emily Hsu`}
-  track={data.primaryTrack}
+  title={`${data.title} | ${SITE.name}`}
   description={data.summary}
+  track={data.primaryTrack}
+  image={data.cover?.src}
+  imageAlt={data.cover?.alt}
 >
   <a
     id="back-link"

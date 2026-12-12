@@ -1,11 +1,41 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../lib/site';
 import { DEFAULT_TRACK, type Track } from '../lib/tracks';
+import { ogImageFor } from '../lib/og';
 
-interface Props { title: string; canonical?: string; description?: string; track?: Track }
-const { title, canonical, description, track = DEFAULT_TRACK } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  track?: Track;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description,
+  canonical,
+  track = DEFAULT_TRACK,
+  image,
+  imageAlt,
+  noindex = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalHref = canonical ?? new URL(pathname, Astro.site).href;
+
+const shareSource = image ?? ogImageFor(track);
+const shareImage = shareSource
+  ? await getImage({ src: shareSource, width: 1200, height: 630, format: 'jpeg' })
+  : undefined;
+const shareImageUrl = shareImage ? new URL(shareImage.src, Astro.site).href : undefined;
+const shareAlt = image ? imageAlt || title : `${SITE.name}, portfolio`;
 ---
 <!doctype html>
 <html lang="en" data-track={track}>
@@ -14,8 +44,25 @@ const { title, canonical, description, track = DEFAULT_TRACK } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
-    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!noindex && <link rel="canonical" href={canonicalHref} />}
+    {noindex && <meta name="robots" content="noindex" />}
     {description && <meta name="description" content={description} />}
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={canonicalHref} />
+    {description && <meta property="og:description" content={description} />}
+    {shareImageUrl && (
+      <>
+        <meta property="og:image" content={shareImageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={shareAlt} />
+      </>
+    )}
+    <meta name="twitter:card" content={shareImageUrl ? 'summary_large_image' : 'summary'} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
