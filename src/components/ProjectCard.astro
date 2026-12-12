@@ -1,50 +1,37 @@
 ---
-import { Image } from "astro:assets";
-import type { ProjectData } from "../lib/schema";
-import type { Track } from "../lib/tracks";
-import { resolveForTrack } from "../lib/projects";
-import StatusBadge from "./StatusBadge.astro";
+import { Image } from 'astro:assets';
+import type { ProjectData } from '../lib/schema';
+import type { Track } from '../lib/tracks';
+import { resolveForTrack } from '../lib/projects';
+import StatusBadge from './StatusBadge.astro';
 
-interface Props {
-  id: string;
-  data: ProjectData;
-  track: Track;
-  index?: number;
-}
-
+interface Props { id: string; data: ProjectData; track: Track; index?: number }
 const { id, data, track, index = 0 } = Astro.props;
 const { blurb, highlights } = resolveForTrack(data, track);
 const href = `/projects/${id}?from=${track}`;
 ---
-
 <article class="card" style={`--i:${index}`}>
-  {data.cover && (
-    <Image
-      class="card-cover"
-      src={data.cover.src}
-      alt={data.cover.alt}
-      width={960}
-      height={540}
-    />
-  )}
-  <h2>
-    <a href={href}>{data.title}</a>
-  </h2>
-  <p class="meta">
-    {data.period} · {data.role}
-  </p>
-  {data.status !== "complete" && <StatusBadge status={data.status} />}
-  <p>{blurb}</p>
-  {highlights.length > 0 && (
-    <ul>
-      {highlights.slice(0, 3).map((h) => (
-        <li>{h}</li>
-      ))}
-    </ul>
-  )}
-  <ul class="chips" aria-label="Stack">
-    {data.stack.map((s) => (
-      <li>{s}</li>
-    ))}
-  </ul>
+  <div class="card-media">
+    {data.cover ? (
+      <Image class="card-cover" src={data.cover.src} alt={data.cover.alt} width={1280} height={720} />
+    ) : (
+      <div class="card-cover card-cover--placeholder" aria-hidden="true"></div>
+    )}
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2><a href={href}>{data.title}</a></h2>
+      {data.status !== 'complete' && <StatusBadge status={data.status} />}
+    </div>
+    <div class="card-details">
+      <p class="meta">{data.period} · {data.role}</p>
+      <p class="blurb">{blurb}</p>
+      {highlights.length > 0 && (
+        <ul class="card-highlights">{highlights.slice(0, 3).map((h) => <li>{h}</li>)}</ul>
+      )}
+      <ul class="chips" aria-label="Stack">
+        {data.stack.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </div>
 </article>
