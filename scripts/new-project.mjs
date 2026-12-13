@@ -1,17 +1,15 @@
 import { existsSync, writeFileSync } from 'node:fs';
 
-const slug = process.argv[2];
+const args = process.argv.slice(2)
+const draft = args.includes('--draft')
+const slug = args.find((a) => !a.startsWith('--'))
 if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-    console.error('Usage: npm run new:project -- my-project-slug')
-    console.error('Lowercase letters, digits, and hyphens only. The slug becomes the permanent URL.')
-    process.exit(1)
+  console.error('Usage: npm run new:project -- my-project-slug [--draft]')
+  console.error('Lowercase letters, digits, and hyphens only. The slug becomes the permanent URL.')
+  process.exit(1)
 }
 
-const file = `src/content/projects/${slug}.md`
-if (existsSync(file)) {
-    console.error(`${file} already exists`)
-    process.exit(1)
-}
+const file = `src/content/projects/${draft ? '_' : ''}${slug}.md`
 
 const template = `---
 title: TODO

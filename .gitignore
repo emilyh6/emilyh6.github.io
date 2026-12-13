@@ -28,3 +28,7 @@ pnpm-debug.log*
 .lighthouseci-reports
 playwright-report
 test-results
+
+# draft projects
+src/content/projects/_*.md
+src/assets/projects/_*/
