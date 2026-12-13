@@ -17,7 +17,7 @@ export const projectSchema = ({ image }: { image: ImageHelper }) =>
   z
     .object({
       title: z.string(),
-      summary: z.string(),
+      summary: z.string().max(160),
       tracks: z.array(track).min(1),
       primaryTrack: track,
       tier: z.enum(['feature', 'secondary', 'minor']),

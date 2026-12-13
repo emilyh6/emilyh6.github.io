@@ -77,6 +77,9 @@ describe('projectSchema', () => {
   it('requires alt text when a cover is present', () => {
     const cover = { src: {} };
     expect(schema.safeParse({ ...base, cover }).success).toBe(false);
-    expect(schema.safeParse({ ...base, cover: { ...cover, alt: 'x' } }).success).toBe(true);
+    expect(schema.safeParse({ ...base, cover: { ...cover, alt: 'x' } }).success).toBe(true)
+  })
+  it('caps summary length', () => {
+    expect(schema.safeParse({ ...base, summary: 'x'.repeat(161) }).success).toBe(false)
   })
 })

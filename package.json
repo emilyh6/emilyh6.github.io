@@ -14,7 +14,8 @@
     "test": "vitest run",
     "check:content": "node scripts/check-content.mjs",
     "test:e2e": "playwright test",
-    "lhci": "node scripts/lhci.mjs"
+    "lhci": "node scripts/lhci.mjs",
+    "new:project": "node scripts/new-project.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

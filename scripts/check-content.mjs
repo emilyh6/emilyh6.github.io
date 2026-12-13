@@ -6,6 +6,9 @@ const hits = []
 
 const walk = (dir) => {
     for (const name of readdirSync(dir)) {
+        if (name.startsWith('_')) {
+            continue
+        }
         const p = join(dir, name)
         if (statSync(p).isDirectory()) {
             walk(p)
