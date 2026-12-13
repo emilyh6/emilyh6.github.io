@@ -31,7 +31,13 @@ jobs:
             -if '$GPSLatitude or $Make or $Model or $Artist or $Author or $OwnerName or $SerialNumber' \
             -p '$Directory/$FileName' src/assets public || true)"
           if [ -n "$leaks" ]; then
-            echo "Identifying metadata found in:"; echo "$leaks"; exit 1
+            echo "Identifying metadata found in:"
+            echo "$leaks"
+            echo "$leaks" | while IFS= read -r f; do
+              echo "--- $f"
+              exiftool -G1 -a -s "$f"
+            done
+            exit 1
           fi
 
       - name: Install Playwright browser
