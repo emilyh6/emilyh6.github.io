@@ -1,18 +1,19 @@
 ---
-import '../styles/global.css';
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import SiteNav from '../components/SiteNav.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import { SITE } from '../lib/site';
-import { DEFAULT_TRACK, type Track } from '../lib/tracks';
-import { ogImageFor } from '../lib/og';
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SITE } from "../lib/site";
+import { type Track } from "../lib/tracks";
+import { ogImageFor } from "../lib/og";
 
 interface Props {
   title: string;
   description?: string;
   canonical?: string;
   track?: Track;
+  theme?: Track | "home";
   image?: ImageMetadata;
   imageAlt?: string;
   noindex?: boolean;
@@ -21,24 +22,37 @@ const {
   title,
   description,
   canonical,
-  track = DEFAULT_TRACK,
+  track,
+  theme,
   image,
   imageAlt,
   noindex = false,
 } = Astro.props;
 
-const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const htmlTheme = theme ?? track ?? 'home';
+
+const pathname = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
 const canonicalHref = canonical ?? new URL(pathname, Astro.site).href;
 
-const shareSource = image ?? ogImageFor(track);
+const shareSource = image ?? ogImageFor(track ?? 'default');
 const shareImage = shareSource
-  ? await getImage({ src: shareSource, width: 1200, height: 630, format: 'jpeg' })
+  ? await getImage({
+      src: shareSource,
+      width: 1200,
+      height: 630,
+      format: "jpeg",
+    })
   : undefined;
-const shareImageUrl = shareImage ? new URL(shareImage.src, Astro.site).href : undefined;
+const shareImageUrl = shareImage
+  ? new URL(shareImage.src, Astro.site).href
+  : undefined;
 const shareAlt = image ? imageAlt || title : `${SITE.name}, portfolio`;
 ---
+
 <!doctype html>
-<html lang="en" data-track={track}>
+<html lang="en" data-track={htmlTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -62,13 +76,20 @@ const shareAlt = image ? imageAlt || title : `${SITE.name}, portfolio`;
         <meta property="og:image:alt" content={shareAlt} />
       </>
     )}
-    <meta name="twitter:card" content={shareImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta
+      name="twitter:card"
+      content={shareImageUrl ? "summary_large_image" : "summary"}
+    />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <SiteNav />
-    <main id="main" class="wrap"><slot /></main>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
     <SiteFooter />
   </body>
 </html>

@@ -1,0 +1,43 @@
+@media (prefers-reduced-motion: no-preference) {
+    .card {
+        --dur: 0.35s;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --stagger: 70ms;
+    }
+
+    .card-cover {
+        transition: filter var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .card-media::before {
+        transition: opacity var(--dur) var(--ease);
+    }
+
+    .card-details>* {
+        transform: translateY(0.75rem);
+        transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .card:hover .card-details>*,
+    .card:focus-within .card-details>* {
+        transform: none;
+    }
+
+    .card:hover .blurb,
+    .card:focus-within .blurb {
+        transition-delay: var(--stagger);
+    }
+
+    .card:hover .chips,
+    .card:focus-within .chips {
+        transition-delay: calc(var(--stagger) * 2);
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn {
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+}

@@ -1,16 +1,46 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import TrackView from '../components/TrackView.astro';
-import { DEFAULT_TRACK, TRACK_HEADLINES, TRACK_LABELS } from '../lib/tracks';
-import { SITE } from '../lib/site';
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Content as HomeCopy } from "../copy/home.md";
+import { TRACKS, TRACK_HEADLINES, TRACK_LABELS } from "../lib/tracks";
+import { projectsForTrack } from "../lib/projects";
+import { SITE } from "../lib/site";
 
-const canonical = new URL(`/${DEFAULT_TRACK}/`, Astro.site).href;
+const projects = await getCollection("projects")
+const tiles = TRACKS.map((track) => ({
+  track,
+  role: TRACK_LABELS[track],
+  headline: TRACK_HEADLINES[track],
+  count: projectsForTrack(projects, track).length,
+}))
 ---
+
 <BaseLayout
-  title={`${SITE.name} | ${TRACK_LABELS[DEFAULT_TRACK]}`}
-  description={TRACK_HEADLINES[DEFAULT_TRACK]}
-  canonical={canonical}
-  track={DEFAULT_TRACK}
+  title={`${SITE.name} | Portfolio`}
+  description={`Portfolio of ${SITE.name}: software, game development, and web projects.`}
+  theme="home"
 >
-  <TrackView track={DEFAULT_TRACK} />
+  <section class="home-hero">
+    <p class="eyebrow">Portfolio</p>
+    <h1>{SITE.name}</h1>
+    <div class="lede">
+      <HomeCopy />
+    </div>
+  </section>
+
+  <ul class="track-tiles" aria-label="Choose a track">
+    {tiles.map((t) => (
+      <li>
+        <article class="track-tile" data-track={t.track}>
+          <h2>
+            <a href={`/${t.track}/`}>{t.role}</a>
+          </h2>
+          <p>{t.headline}</p>
+          <p class="count">
+            {t.count} {t.count === 1 ? "project" : "projects"}
+          </p>
+        </article>
+      </li>
+    ))}
+  </ul>
 </BaseLayout>

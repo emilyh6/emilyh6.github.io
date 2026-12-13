@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 
 const args = process.argv.slice(2)
 const draft = args.includes('--draft')

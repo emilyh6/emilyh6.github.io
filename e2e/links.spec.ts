@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PAGES } from './pages';
+import { TRACKS } from '../src/lib/tracks';
 
 test('internal links resolve', async ({ page, request }) => {
     const urls = new Set<string>()
@@ -21,4 +22,11 @@ test('internal links resolve', async ({ page, request }) => {
         const res = await request.get(url)
         expect(res.status(), url).toBeLessThan(400)
     }
+})
+
+test('home links to every track', async ({ page }) => {
+  await page.goto('/');
+  for (const t of TRACKS) {
+    await expect(page.locator(`a[href="/${t}/"]`).first()).toBeVisible();
+  }
 })
