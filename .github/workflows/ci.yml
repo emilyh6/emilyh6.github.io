@@ -19,3 +19,41 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+
+      - name: Content placeholders
+        run: npm run check:content
+        continue-on-error: true   # delete this line at launch
+
+      - name: Image and PDF metadata
+        run: |
+          sudo apt-get update && sudo apt-get install -y libimage-exiftool-perl
+          leaks="$(exiftool -r -q \
+            -if '$GPSLatitude or $Make or $Model or $Artist or $Author or $OwnerName or $SerialNumber' \
+            -p '$Directory/$FileName' src/assets public || true)"
+          if [ -n "$leaks" ]; then
+            echo "Identifying metadata found in:"
+            echo "$leaks"
+            echo "$leaks" | while IFS= read -r f; do
+              echo "--- $f"
+              exiftool -G1 -a -s "$f"
+            done
+            exit 1
+          fi
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Accessibility and link checks
+        run: npm run test:e2e
+
+      - name: Lighthouse
+        run: npm run lhci
+
+      - name: Keep reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            .lighthouseci-reports
+            playwright-report
+          if-no-files-found: ignore

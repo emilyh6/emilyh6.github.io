@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# ci gate
+.lighthouseci
+.lighthouseci-reports
+playwright-report
+test-results
