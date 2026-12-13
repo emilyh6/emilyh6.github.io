@@ -37,6 +37,21 @@
     --hue: 255;
 }
 
+[data-track="home"] .site-footer .btn--outline {
+    border: 2px solid transparent;
+    padding: calc(0.55rem - 1px) calc(1rem - 1px);
+    background:
+        linear-gradient(var(--bg), var(--bg)) padding-box,
+        var(--identity-border) border-box;
+}
+
+[data-track="home"] .site-footer .btn--outline:hover {
+    background:
+        var(--identity-gradient) padding-box,
+        var(--identity-border) border-box;
+    color: var(--text);
+}
+
 [data-track] {
     --accent: oklch(0.5 0.17 var(--hue, 255));
     --accent-soft: oklch(0.95 0.03 var(--hue, 255));

@@ -25,8 +25,14 @@ test('internal links resolve', async ({ page, request }) => {
 })
 
 test('home links to every track', async ({ page }) => {
-  await page.goto('/');
-  for (const t of TRACKS) {
-    await expect(page.locator(`a[href="/${t}/"]`).first()).toBeVisible();
-  }
+    await page.goto('/');
+    for (const t of TRACKS) {
+        await expect(page.locator(`a[href="/${t}/"]`).first()).toBeVisible();
+    }
 })
+
+test('clicking a door lands on a track page', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('.door h2 a').first().click();
+    await expect(page).toHaveURL(/\/(software|game|web)\/$/);
+});

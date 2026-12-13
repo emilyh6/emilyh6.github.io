@@ -1,3 +1,4 @@
+/* ---------- header/footer ---------- */
 .site-header {
     border-bottom: 1px solid var(--line);
 }
@@ -108,6 +109,7 @@
     margin: var(--space-3) 0 0;
 }
 
+/* ---------- facts ---------- */
 .facts {
     display: flex;
     flex-wrap: wrap;
@@ -135,61 +137,105 @@
     font-size: var(--text-sm);
 }
 
-.track-tiles {
+/* ---------- home: doors ---------- */
+.doors {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-4);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-5) var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
-.track-tile {
+.door {
     position: relative;
-    height: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--space-2);
-    padding: var(--space-4);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--accent);
-    border-radius: var(--radius);
-    box-shadow: var(--card-shadow);
+    text-align: center;
 }
 
-.track-tile:hover {
-    border-color: var(--accent);
+.door-frame {
+    position: relative;
+    width: 100%;
+    max-width: 15rem;
+    aspect-ratio: 3 / 4.4;
+    perspective: 900px;
+    border: 6px solid var(--accent);
+    border-radius: 999px 999px var(--radius) var(--radius);
+    overflow: hidden;
+    background: var(--accent-soft);
+    box-shadow: 0 14px 20px -16px color-mix(in oklch, var(--text) 60%, transparent);
 }
 
-.track-tile:has(a:focus-visible) {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
+.door-inside {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-bg), var(--accent-soft);
 }
 
-.track-tile h2 {
-    margin: 0;
+.door-leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    background: var(--accent);
+    box-shadow: inset 0 0 0 10px color-mix(in oklch, var(--on-accent) 14%, transparent);
+}
+
+.door-knob {
+    position: absolute;
+    right: 12%;
+    top: 54%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--on-accent);
+}
+
+.door:focus-within .door-leaf {
+    transform: rotateY(16deg);
+}
+
+@media (hover: hover) {
+    .door:hover .door-leaf {
+        transform: rotateY(16deg);
+    }
+}
+
+.door.is-open .door-leaf {
+    transform: rotateY(78deg);
+}
+
+.door h2 {
+    margin: var(--space-2) 0 0;
     font-size: var(--text-lg);
 }
 
-.track-tile h2 a {
+.door h2 a {
     color: var(--text);
     text-decoration: none;
 }
 
-.track-tile h2 a::after {
+.door h2 a::after {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-.track-tile p {
+.door p {
     margin: 0;
+    max-width: 26ch;
     color: var(--muted);
 }
 
-.track-tile .count {
-    margin-top: auto;
+.door .count {
     color: var(--accent);
     font: 600 var(--text-sm) / 1 var(--font-mono);
+}
+
+.door:has(a:focus-visible) .door-frame {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
 }

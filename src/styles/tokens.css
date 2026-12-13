@@ -43,6 +43,10 @@
     --g2: #e4f0ff;
     --g3: #f8e8fb;
     --identity-gradient: linear-gradient(120deg, var(--g1), var(--g2), var(--g3));
+    --a1: #007465;
+    --a2: #0061be;
+    --a3: #8c399e;
+    --identity-border: linear-gradient(120deg, var(--a1), var(--a2), var(--a3));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -57,11 +61,16 @@
         --g1: #002e27;
         --g2: #15273e;
         --g3: #311e36;
+
+        --a1: #36d2ba;
+        --a2: #85baff;
+        --a3: #dc9beb;
     }
 }
 
 @supports (background: linear-gradient(in oklch, red, blue)) {
     :root {
         --identity-gradient: linear-gradient(120deg in oklch, var(--g1), var(--g2), var(--g3));
+        --identity-border: linear-gradient(120deg in oklch, var(--a1), var(--a2), var(--a3));
     }
 }

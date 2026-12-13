@@ -29,14 +29,14 @@ const {
   noindex = false,
 } = Astro.props;
 
-const htmlTheme = theme ?? track ?? 'home';
+const htmlTheme = theme ?? track ?? "home";
 
 const pathname = Astro.url.pathname.endsWith("/")
   ? Astro.url.pathname
   : `${Astro.url.pathname}/`;
 const canonicalHref = canonical ?? new URL(pathname, Astro.site).href;
 
-const shareSource = image ?? ogImageFor(track ?? 'default');
+const shareSource = image ?? ogImageFor(track ?? "default");
 const shareImage = shareSource
   ? await getImage({
       src: shareSource,
@@ -54,6 +54,27 @@ const shareAlt = image ? imageAlt || title : `${SITE.name}, portfolio`;
 <!doctype html>
 <html lang="en" data-track={htmlTheme}>
   <head>
+    <script is:inline>
+      addEventListener("pagereveal", (e) => {
+        if (!e.viewTransition) {
+          return;
+        }
+        let door = null;
+        try {
+          door = JSON.parse(sessionStorage.getItem("door") || "null");
+          sessionStorage.removeItem("door");
+        } catch {}
+        if (!door || Date.now() - door.t > 5000) {
+          e.viewTransition.skipTransition();
+          return;
+        }
+        const s = document.documentElement.style;
+        s.setProperty("--door-x", door.x + "%");
+        s.setProperty("--door-y", door.y + "%");
+        s.setProperty("--door-start", String(door.s));
+        s.setProperty("--door-grow", String(door.g));
+      });
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="color-scheme" content="light dark" />
