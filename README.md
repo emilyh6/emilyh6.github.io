@@ -6,13 +6,6 @@ npm run check:content
 npm run test:e2e
 npm run lhci
 ```
-### Content
-
-[ ] No TODO anywhere, then delete continue-on-error from the content step
-[ ] Track role titles and headlines final, and consistent with each resume's header
-[ ] Each project: real role, period, status, cover with alt text
-[ ] About copy written
-[ ] Nothing from work beyond public-facing screenshots
 
 ### Privacy and security
 
@@ -52,3 +45,12 @@ npm run lhci
 [ ] Optional scheduled workflow to check external links (itch.io and so on), since CI doesn't
 [ ] Re-scrape previews if you change a share image
 [ ] Revisit the Lighthouse thresholds after a few real runs
+
+## Publishing a project?
+- [ ] Draft prefix removed, asset folder renamed, frontmatter paths fixed
+- [ ] No TODO left
+- [ ] Alt text on every image
+- [ ] Role, dates, and numbers match the resumes
+- [ ] Provided versus built is stated (course starter code, team projects)
+- [ ] Screenshots checked for tabs, paths, usernames, notifications
+- [ ] Links tested

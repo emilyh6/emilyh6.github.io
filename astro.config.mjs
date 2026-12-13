@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 
 export default defineConfig({
+  redirects: { '/projects': '/' },
   site: 'https://emilyh6.github.io',
   integrations: [
     react(), 
