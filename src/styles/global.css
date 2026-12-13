@@ -597,6 +597,37 @@ img {
     color: var(--on-accent);
 }
 
+.prose img {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.prose pre {
+    overflow-x: auto;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.prose :not(pre)>code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--accent-soft);
+    padding: 0.1em 0.3em;
+    border-radius: 0.25rem;
+}
+
+.prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+}
+
 /* ---------- motion: opt-in only ---------- */
 @media (prefers-reduced-motion: no-preference) {
     .card {
