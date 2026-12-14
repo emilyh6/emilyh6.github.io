@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { projectSchema } from '../src/lib/schema';
-import { projectsForTrack, resolveForTrack } from '../src/lib/projects';
+import { projectsForTrack, resolveForTrack, topStack } from '../src/lib/projects';
 import { z } from 'astro/zod';
+import type { ImageMetadata } from 'astro';
 
 const schema = projectSchema({ image: () => z.custom<ImageMetadata>() });
 
@@ -46,6 +47,11 @@ describe('projectsForTrack', () => {
     expect(out.map((e) => e.id)).toEqual(['new', 'old'])
     expect(input.map((e) => e.id)).toEqual(['old', 'new'])
   })
+
+  it('ranks stack entries by how many projects use them', () => {
+    const entries = [make('a', { stack: ['React', 'C#'] }), make('b', { stack: ['React'] })]
+    expect(topStack(entries, 2)).toEqual(['React', 'C#'])
+  });
 })
 
 describe('resolveForTrack', () => {

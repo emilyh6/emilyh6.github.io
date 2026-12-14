@@ -1,23 +1,42 @@
 ---
-import { getCollection } from 'astro:content';
-import { TRACK_LABELS, TRACK_HEADLINES, TRACK_FACTS, type Track } from '../lib/tracks';
-import { SITE } from '../lib/site';
-import { projectsForTrack } from '../lib/projects';
-import TrackNav from './TrackNav.astro';
-import ProjectCard from './ProjectCard.astro';
+import { getCollection } from "astro:content";
+import {
+  TRACK_LABELS,
+  TRACK_HEADLINES,
+  TRACK_FACTS,
+  type Track,
+} from "../lib/tracks";
+import { SITE } from "../lib/site";
+import { projectsForTrack, topStack } from "../lib/projects";
+import TrackNav from "./TrackNav.astro";
+import ProjectCard from "./ProjectCard.astro";
 
-interface Props { track: Track }
+interface Props {
+  track: Track;
+}
 const { track } = Astro.props;
-const projects = projectsForTrack(await getCollection('projects'), track);
+const projects = projectsForTrack(await getCollection("projects"), track);
+const stack = topStack(projects);
 ---
+
 <TrackNav current={track} />
 <section class="hero">
   <p class="eyebrow">{SITE.name}</p>
   <h1>{TRACK_LABELS[track]}</h1>
+  {stack.length > 0 && (
+    <ul class="chips hero-stack" aria-label="Most used across these projects">
+      {stack.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ul>
+  )}
   <p class="lede">{TRACK_HEADLINES[track]}</p>
   <dl class="facts">
     {TRACK_FACTS[track].map((f) => (
-    <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
     ))}
   </dl>
 </section>
@@ -26,7 +45,9 @@ const projects = projectsForTrack(await getCollection('projects'), track);
 ) : (
   <ul class="card-grid">
     {projects.map((p, i) => (
-      <li><ProjectCard id={p.id} data={p.data} track={track} index={i} /></li>
+      <li>
+        <ProjectCard id={p.id} data={p.data} track={track} index={i} />
+      </li>
     ))}
   </ul>
 )}
