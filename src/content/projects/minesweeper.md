@@ -14,6 +14,9 @@ highlights: [
     "Built a statistics system that tracks, stores, and displays scores and completion times across sessions.",
     "Developed an animated, responsive frontend with customizable key bindings."
   ]
+cover:
+  src: ../../assets/projects/minesweeper/large-map.png
+  alt: large minesweeper grid opened with some flags placed
 media:
   demo: https://emilyh6.github.io/minesweeper/
   demoRatio: "4 / 3"
@@ -28,15 +31,13 @@ A browser Minesweeper clone built with plain JavaScript, HTML, and CSS.
 
 The game features three board sizes: 8x8, 16x16, and 32x16.
 
-![large minesweeper grid opened with some flags placed](../../assets/projects/minesweeper/large-map.png)
-
 ## My role
 
 Solo developer. Tiles and flag assets were sourced from free liscenses and necessary credits are listed [here](https://github.com/emilyh6/minesweeper).
 
-## How it works
+## How It Works
 
-### Board generation and reveal
+### Board Generation and Reveal
 
 Mines are placed randomly, and neighbour counts propagate from each mine to produce valid boards. Selecting a tile with zero neighbouring mines triggers a recursive flood-fill that clears the connected region.
 
