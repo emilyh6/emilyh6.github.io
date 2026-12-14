@@ -1,0 +1,84 @@
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* ---------- card ---------- */
+    .card {
+        --dur: 0.35s;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        --stagger: 70ms;
+    }
+
+    .card-cover {
+        transition: filter var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .card-media::before {
+        transition: opacity var(--dur) var(--ease);
+    }
+
+    .card-details>* {
+        transform: translateY(0.75rem);
+        transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .card:hover .card-details>*,
+    .card:focus-within .card-details>* {
+        transform: none;
+    }
+
+    .card:hover .blurb,
+    .card:focus-within .blurb {
+        transition-delay: var(--stagger);
+    }
+
+    .card:hover .chips,
+    .card:focus-within .chips {
+        transition-delay: calc(var(--stagger) * 2);
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    /* ---------- button ---------- */
+    .btn {
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    /* ---------- door ---------- */
+    .door-leaf {
+        transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        mix-blend-mode: normal;
+        transform-origin: var(--door-x, 50%) var(--door-y, 50%);
+        animation-duration: 650ms;
+        animation-timing-function: cubic-bezier(0.55, 0, 0.2, 1);
+        animation-fill-mode: both;
+    }
+
+    ::view-transition-old(root) {
+        animation-name: door-old;
+    }
+
+    ::view-transition-new(root) {
+        animation-name: door-new;
+    }
+}
+
+@keyframes door-old {
+    to {
+        transform: scale(var(--door-grow, 4));
+        opacity: 0;
+    }
+}
+
+@keyframes door-new {
+    from {
+        transform: scale(var(--door-start, 0.25));
+        opacity: 0;
+    }
+}

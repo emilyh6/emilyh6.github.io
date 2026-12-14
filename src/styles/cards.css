@@ -1,0 +1,262 @@
+.card-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+}
+
+.card-grid>li {
+    container-type: inline-size;
+}
+
+.card {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card:has(a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.card-media {
+    aspect-ratio: 16 / 9;
+    background: var(--accent-soft);
+}
+
+.card-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-cover--placeholder {
+    background: var(--hero-bg), var(--accent-soft);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+    padding: var(--space-4);
+}
+
+.card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+}
+
+.card h2 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card p {
+    margin: 0;
+}
+
+.card .meta {
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+
+.card-highlights {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: auto 0 0;
+}
+
+.chips li {
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    font: var(--text-sm) / 1 var(--font-mono);
+}
+
+.badge {
+    align-self: flex-start;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font: 600 var(--text-sm) / 1 var(--font-mono);
+}
+
+.badge[data-status="in-development"] {
+    border-style: dashed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card {
+        --dim: 0.6;
+        --blur: 4px;
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+
+    .card-media {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        isolation: isolate;
+    }
+
+    .card-media::before {
+        /* hover dim */
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgb(0 0 0 / var(--dim));
+        opacity: 0;
+    }
+
+    .card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(to bottom, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0) 60%);
+    }
+
+    .card-body {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        padding: var(--space-3);
+        color: #fff;
+    }
+
+    .card-details {
+        overflow: hidden;
+        text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+    }
+
+    .card-details>* {
+        opacity: 0;
+    }
+
+    .card:hover .card-details>*,
+    .card:focus-within .card-details>* {
+        opacity: 1;
+    }
+
+    .card:hover .card-media::before,
+    .card:focus-within .card-media::before {
+        opacity: 1;
+    }
+
+    .card:hover .card-cover,
+    .card:focus-within .card-cover {
+        filter: blur(var(--blur));
+        transform: scale(1.06);
+    }
+
+    .card h2 a {
+        color: #fff;
+    }
+
+    .card h2,
+    .card .blurb {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+
+    .card h2 {
+        text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+    }
+
+    .card .meta {
+        color: rgb(255 255 255 / 0.8);
+    }
+
+    .card-highlights {
+        display: none;
+    }
+
+    .chips {
+        max-height: 1.6rem;
+        overflow: hidden;
+    }
+
+    .chips li {
+        background: rgb(255 255 255 / 0.18);
+        color: #fff;
+    }
+
+    .card .badge {
+        color: #fff;
+        border-color: #fff;
+        background: rgb(0 0 0 / 0.4);
+    }
+
+    @container (min-width: 32rem) {
+        .card {
+            aspect-ratio: 16 / 9;
+        }
+
+        .card h2 {
+            font-size: clamp(1.25rem, 4cqi, 1.75rem);
+        }
+
+        .card .blurb {
+            -webkit-line-clamp: 3;
+            font-size: clamp(1rem, 2.4cqi, 1.15rem);
+        }
+
+        .chips {
+            max-height: 3.4rem;
+        }
+    }
+
+    @container (min-width: 40rem) {
+        .card {
+            aspect-ratio: 2 / 1;
+        }
+    }
+}

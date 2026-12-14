@@ -1,28 +1,66 @@
 ---
-import { Image } from 'astro:assets';
-import type { ProjectData } from '../lib/schema';
-interface Props { media: ProjectData['media']; title: string }
+import { Image } from "astro:assets";
+import type { ProjectData } from "../lib/schema";
+
+interface Props {
+  media: ProjectData["media"];
+  title: string;
+}
 const { media, title } = Astro.props;
+const minWidth = media?.minWidth;
+const mouseOnly = media?.mouseKeyboardOnly === true;
+const MIN_LABEL = { md: "768px", lg: "1024px", xl: "1280px" } as const;
 ---
+
 {media?.demo && (
-  <iframe
-    src={media.demo}
-    title={`${title}: playable demo`}
-    loading="lazy"
-    sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-fullscreen"
-    allow="fullscreen"
-    class="embed"
-  ></iframe>
+  <div
+    class="demo"
+    data-min-width={minWidth}
+    data-mouse-keyboard={mouseOnly ? "" : undefined}
+  >
+    <iframe
+      class="embed"
+      src={media.demo}
+      title={`${title}: playable demo`}
+      loading="lazy"
+      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-fullscreen"
+      allow="fullscreen"
+      style={media.demoRatio ? `aspect-ratio: ${media.demoRatio}` : undefined}
+    ></iframe>
+
+    {minWidth && (
+      <div class="demo-note demo-note--width">
+        <p>
+          <strong>Best on a wider screen.</strong> This demo needs a window
+          about {MIN_LABEL[minWidth]} wide or more.
+        </p>
+        <a class="btn" href={media.demo} target="_blank" rel="noopener">
+          Play in a new tab
+        </a>
+      </div>
+    )}
+
+    {mouseOnly && (
+      <div class="demo-note demo-note--input">
+        <p>
+          <strong>Mouse and keyboard needed.</strong> This demo doesn't support
+          touch.
+        </p>
+        <a href={media.demo} target="_blank" rel="noopener">
+          Open it anyway
+        </a>
+      </div>
+    )}
+  </div>
 )}
-{media?.video && (
-  <iframe
-    src={media.video}
-    title={`${title}: video`}
-    loading="lazy"
-    allow="fullscreen"
-    class="embed"
-  ></iframe>
-)}
+
+{media?.video && <iframe
+  src={media.video}
+  title={`${title}: video`}
+  loading="lazy"
+  allow="fullscreen"
+  class="embed"
+></iframe>}
 {media?.screenshots?.map((s) => (
   <Image class="shot" src={s.src} alt={s.alt} width={1280} />
 ))}

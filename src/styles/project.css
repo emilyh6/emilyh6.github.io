@@ -1,0 +1,156 @@
+.back {
+    display: inline-block;
+    margin-block: var(--space-4);
+    color: var(--muted);
+}
+
+.project-head {
+    margin-bottom: var(--space-4);
+}
+
+.project-head .meta {
+    color: var(--muted);
+}
+
+.prose {
+    max-width: var(--measure);
+}
+
+.prose :is(h2, h3) {
+    margin-top: var(--space-5);
+}
+
+.shot {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-block: var(--space-3);
+}
+
+.link-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn--outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn--outline:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.prose img {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.prose pre {
+    overflow-x: auto;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.prose :not(pre)>code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--accent-soft);
+    padding: 0.1em 0.3em;
+    border-radius: 0.25rem;
+}
+
+.prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+}
+
+/* ---------- demo embeds with requirements ---------- */
+.embed {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-block: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.demo-note {
+    display: none;
+    margin-block: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.demo-note p {
+    margin: 0 0 var(--space-2);
+}
+
+@media (width < 48rem) {
+    .demo[data-min-width="md"] .embed {
+        display: none;
+    }
+
+    .demo[data-min-width="md"] .demo-note--width {
+        display: block;
+    }
+}
+
+@media (width < 64rem) {
+    .demo[data-min-width="lg"] .embed {
+        display: none;
+    }
+
+    .demo[data-min-width="lg"] .demo-note--width {
+        display: block;
+    }
+}
+
+@media (width < 80rem) {
+    .demo[data-min-width="xl"] .embed {
+        display: none;
+    }
+
+    .demo[data-min-width="xl"] .demo-note--width {
+        display: block;
+    }
+}
+
+@media (pointer: coarse) {
+    .demo[data-mouse-keyboard] .embed {
+        display: none;
+    }
+
+    .demo[data-mouse-keyboard] .demo-note--input {
+        display: block;
+    }
+
+    .demo[data-mouse-keyboard] .demo-note--width {
+        display: none;
+    }
+}

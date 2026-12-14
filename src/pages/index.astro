@@ -1,16 +1,117 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import TrackView from '../components/TrackView.astro';
-import { DEFAULT_TRACK, TRACK_HEADLINES, TRACK_LABELS } from '../lib/tracks';
-import { SITE } from '../lib/site';
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Content as HomeCopy } from "../copy/home.md";
+import { TRACKS, TRACK_HEADLINES, TRACK_LABELS } from "../lib/tracks";
+import { projectsForTrack } from "../lib/projects";
+import { SITE } from "../lib/site";
 
-const canonical = new URL(`/${DEFAULT_TRACK}/`, Astro.site).href;
+const projects = await getCollection("projects");
+const tiles = TRACKS.map((track) => ({
+  track,
+  role: TRACK_LABELS[track],
+  headline: TRACK_HEADLINES[track],
+  count: projectsForTrack(projects, track).length,
+}));
 ---
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  try {
+    sessionStorage.removeItem("door");
+  } catch {}
+
+  document.querySelectorAll<HTMLElement>(".door").forEach((door) => {
+    const link = door.querySelector<HTMLAnchorElement>("h2 a");
+    const frame = door.querySelector<HTMLElement>(".door-frame");
+    const leaf = door.querySelector<HTMLElement>(".door-leaf");
+    if (!link || !frame || !leaf) {
+      return;
+    }
+
+    link.addEventListener("click", (e) => {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      )
+        return;
+      if (reduce.matches) {
+        return;
+      }
+
+      e.preventDefault();
+      const r = frame.getBoundingClientRect();
+      const s = r.width / innerWidth;
+      try {
+        sessionStorage.setItem(
+          "door",
+          JSON.stringify({
+            x: ((r.left + r.width / 2) / innerWidth) * 100,
+            y: ((r.top + r.height / 2) / innerHeight) * 100,
+            s: Math.min(0.5, Math.max(0.06, s)),
+            g: Math.min(5, Math.max(2.5, 1 / s)),
+            t: Date.now(),
+          }),
+        );
+      } catch {}
+
+      door.classList.add("is-open");
+      let went = false;
+      const go = () => {
+        if (!went) {
+          went = true;
+          location.href = link.href;
+        }
+      };
+      leaf.addEventListener("transitionend", go, { once: true });
+      setTimeout(go, 700);
+    });
+  });
+
+  addEventListener("pageshow", (e) => {
+    if (e.persisted)
+      document
+        .querySelectorAll(".door.is-open")
+        .forEach((d) => d.classList.remove("is-open"));
+  });
+</script>
+
 <BaseLayout
-  title={`${SITE.name} | ${TRACK_LABELS[DEFAULT_TRACK]}`}
-  description={TRACK_HEADLINES[DEFAULT_TRACK]}
-  canonical={canonical}
-  track={DEFAULT_TRACK}
+  title={`${SITE.name} | Portfolio`}
+  description={`Portfolio of ${SITE.name}: software, game development, and web projects.`}
+  theme="home"
 >
-  <TrackView track={DEFAULT_TRACK} />
+  <section class="home-hero">
+    <p class="eyebrow">Portfolio</p>
+    <h1>{SITE.name}</h1>
+    <div class="lede">
+      <HomeCopy />
+    </div>
+  </section>
+
+  <ul class="doors" aria-label="Choose a track">
+    {tiles.map((t) => (
+      <li>
+        <article class="door" data-track={t.track}>
+          <div class="door-frame" aria-hidden="true">
+            <div class="door-inside"></div>
+            <div class="door-leaf">
+              <span class="door-knob"></span>
+            </div>
+          </div>
+          <h2>
+            <a href={`/${t.track}/`}>{t.role}</a>
+          </h2>
+          <p>{t.headline}</p>
+          <p class="count">
+            {t.count} {t.count === 1 ? "project" : "projects"}
+          </p>
+        </article>
+      </li>
+    ))}
+  </ul>
 </BaseLayout>

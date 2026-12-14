@@ -82,4 +82,11 @@ describe('projectSchema', () => {
   it('caps summary length', () => {
     expect(schema.safeParse({ ...base, summary: 'x'.repeat(161) }).success).toBe(false)
   })
+  it('accepts the demo requirement flags', () => {
+    const media = { demo: 'https://example.com/x/', minWidth: 'md', mouseKeyboardOnly: true }
+    expect(schema.safeParse({ ...base, media }).success).toBe(true)
+  })
+  it('rejects requirement flags without a demo', () => {
+    expect(schema.safeParse({ ...base, media: { minWidth: 'md' } }).success).toBe(false)
+  })
 })

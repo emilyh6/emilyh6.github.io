@@ -1,0 +1,65 @@
+/* tracks.css: per-track vibes and the derived accent colors.
+   Depends on tokens.css. Must load before components read --accent. */
+
+[data-track="software"] {
+    --hue: 255;
+    --radius: 0.375rem;
+    --card-shadow: inset 3px 0 0 var(--accent);
+    --card-hover-shadow: inset 3px 0 0 var(--accent),
+        0 6px 18px -10px color-mix(in oklch, var(--text) 45%, transparent);
+}
+
+[data-track="game"] {
+    --hue: 320;
+    --radius: 0.25rem;
+    --heading-font: var(--font-mono);
+    --card-shadow: 4px 4px 0 var(--accent);
+    --card-hover-shadow: 6px 6px 0 var(--accent);
+    --hero-bg: repeating-conic-gradient(color-mix(in oklch, var(--accent) 14%, transparent) 0% 25%, transparent 0% 50%) 0 0 / 2.5rem 2.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-track="game"] .card {
+        transition-timing-function: steps(3, end);
+        animation-timing-function: steps(4, end);
+    }
+}
+
+[data-track="web"] {
+    --hue: 180;
+    --radius: 1rem;
+    --card-shadow: 0 10px 24px -14px var(--accent);
+    --card-hover-shadow: 0 16px 32px -14px var(--accent);
+    --hero-bg: radial-gradient(60rem 18rem at 85% -30%, var(--accent-soft), transparent);
+}
+
+[data-track="home"] {
+    --hue: 255;
+}
+
+[data-track="home"] .site-footer .btn--outline {
+    border: 2px solid transparent;
+    padding: calc(0.55rem - 1px) calc(1rem - 1px);
+    background:
+        linear-gradient(var(--bg), var(--bg)) padding-box,
+        var(--identity-border) border-box;
+}
+
+[data-track="home"] .site-footer .btn--outline:hover {
+    background:
+        var(--identity-gradient) padding-box,
+        var(--identity-border) border-box;
+    color: var(--text);
+}
+
+[data-track] {
+    --accent: oklch(0.5 0.17 var(--hue, 255));
+    --accent-soft: oklch(0.95 0.03 var(--hue, 255));
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-track] {
+        --accent: oklch(0.78 0.13 var(--hue, 255));
+        --accent-soft: oklch(0.27 0.05 var(--hue, 255));
+    }
+}

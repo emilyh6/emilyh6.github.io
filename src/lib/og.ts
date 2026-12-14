@@ -10,6 +10,6 @@ function find(name: string): ImageMetadata | undefined {
     return key ? files[key].default : undefined;
 }
 
-export function ogImageFor(track: Track): ImageMetadata | undefined {
-    return find(track) ?? find('default');
+export function ogImageFor(key: Track | 'default'): ImageMetadata | undefined {
+    return find(key) ?? find('default')
 }
