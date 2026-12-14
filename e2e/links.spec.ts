@@ -73,3 +73,12 @@ test.describe('touch devices', () => {
         }
     })
 })
+
+test('hero stack chips are readable in light mode', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/software/')
+    const chip = page.locator('.hero-stack li').first()
+    test.skip((await chip.count()) === 0, 'no chips until the track has entries')
+    const color = await chip.evaluate((el) => getComputedStyle(el).color)
+    expect(color).not.toBe('rgb(255, 255, 255)')
+})

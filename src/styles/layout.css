@@ -83,7 +83,25 @@
     background: var(--hero-bg), var(--surface);
 }
 
-.hero-stack { margin: var(--space-3) 0 0; }
+.hero .hero-stack {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    max-height: none;
+    overflow: visible;
+}
+
+.hero .hero-stack li {
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--text);
+    border: 1px solid color-mix(in oklch, var(--accent) 35%, transparent);
+    font: var(--text-sm) / 1 var(--font-mono);
+}
 
 .eyebrow {
     margin: 0 0 var(--space-3);

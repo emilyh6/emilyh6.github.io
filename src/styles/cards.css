@@ -113,7 +113,13 @@
     padding: 0.3rem 0.5rem;
     border-radius: var(--radius);
     background: var(--accent-soft);
+    color: var(--text);
     font: var(--text-sm) / 1 var(--font-mono);
+}
+
+.card .chips li {
+    background: var(--accent-soft);
+    color: var(--text);
 }
 
 .badge {
@@ -219,12 +225,12 @@
         display: none;
     }
 
-    .chips {
+    .card .chips {
         max-height: 1.6rem;
         overflow: hidden;
     }
 
-    .chips li {
+    .card .chips li {
         background: rgb(255 255 255 / 0.18);
         color: #fff;
     }
@@ -248,8 +254,8 @@
             -webkit-line-clamp: 3;
             font-size: clamp(1rem, 2.4cqi, 1.15rem);
         }
-
-        .chips {
+        
+        .card .chips {
             max-height: 3.4rem;
         }
     }
