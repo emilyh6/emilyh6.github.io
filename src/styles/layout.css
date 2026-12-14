@@ -6,6 +6,7 @@
 .site-footer {
     border-top: 1px solid var(--line);
     margin-top: var(--space-6);
+    padding: calc(0.55rem - 1px) calc(1rem - 1px);
 }
 
 .bar {

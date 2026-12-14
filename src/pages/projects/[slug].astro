@@ -78,7 +78,7 @@ const linkLabels = {
     <p>{data.stack.join(", ")}</p>
 
     {data.links && (
-      <ul>
+      <ul class="link-list">
         {(Object.keys(linkLabels) as (keyof typeof linkLabels)[]).map(
           (key) =>
             data.links?.[key] && (

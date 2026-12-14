@@ -43,6 +43,9 @@ export const projectSchema = ({ image }: { image: ImageHelper }) =>
           demo: httpUrl.optional(),
           video: httpUrl.optional(),
           screenshots: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+          demoRatio: z.string().regex(/^\d{1,2} \/ \d{1,2}$/).optional(),
+          minWidth: z.enum(['md', 'lg', 'xl']).optional(),
+          mouseKeyboardOnly: z.boolean().optional(),
         })
         .optional(),
       links: z
@@ -61,6 +64,13 @@ export const projectSchema = ({ image }: { image: ImageHelper }) =>
           message: 'primaryTrack must be listed in tracks',
           path: ['primaryTrack'],
         });
+      }
+      if ((p.media?.minWidth || p.media?.mouseKeyboardOnly) && !p.media.demo) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'minWidth and mouseKeyboardOnly need media.demo',
+          path: ['media'],
+        })
       }
       for (const key of Object.keys(p.trackOverrides) as Track[]) {
         if (p.trackOverrides[key] && !p.tracks.includes(key)) {
