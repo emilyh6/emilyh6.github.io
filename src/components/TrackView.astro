@@ -10,7 +10,6 @@ import { SITE } from "../lib/site";
 import { projectsForTrack, topStack } from "../lib/projects";
 import TrackNav from "./TrackNav.astro";
 import ProjectCard from "./ProjectCard.astro";
-
 interface Props {
   track: Track;
 }
@@ -20,7 +19,7 @@ const stack = topStack(projects);
 ---
 
 <TrackNav current={track} />
-<section data-reveal style={1} class="hero">
+<section data-reveal style="--i:1" class="hero">
   <p class="eyebrow">{SITE.name}</p>
   <h1>{TRACK_LABELS[track]}</h1>
   {stack.length > 0 && (
@@ -40,10 +39,11 @@ const stack = topStack(projects);
     ))}
   </dl>
 </section>
+{track === "game" && projects.length > 0 && <p class="prompt">Select a project</p>}
 {projects.length === 0 ? (
   <p>No projects here yet.</p>
 ) : (
-  <ul class="card-grid">
+  <ul class:list={["card-grid", { levels: track === "game" }]}>
     {projects.map((p, i) => (
       <li data-reveal style={`--i:${i + 2}`}>
         <ProjectCard id={p.id} data={p.data} track={track} index={i} />

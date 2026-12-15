@@ -158,6 +158,25 @@
     font-size: var(--text-sm);
 }
 
+[data-track="game"] .facts>div {
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 0.5rem 0.75rem;
+}
+
+[data-track="game"] .facts dt {
+    font-family: var(--heading-font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+[data-track="game"] .facts dd {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    margin: 0;
+}
+
 /* ---------- home: doors ---------- */
 .doors {
     list-style: none;

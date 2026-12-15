@@ -104,3 +104,37 @@
         animation-delay: calc(var(--i, 0) * 80ms);
     }
 }
+
+/* ---------- game level select ----------*/
+@media (prefers-reduced-motion: no-preference) {
+    [data-track="game"] .card {
+        transition-timing-function: steps(3, end);
+        animation-timing-function: steps(4, end);
+    }
+
+    [data-track="game"] .card:active {
+        box-shadow: 0 0 0 var(--accent);
+        transform: translate(4px, 4px);
+    }
+
+    .levels>li {
+        transition: transform 120ms, outline-color 120ms;
+    }
+
+    html[data-track="game"] [data-reveal] {
+        animation: slide-in 400ms steps(5, end) backwards;
+        animation-delay: calc(var(--i, 0) * 100ms);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .levels>li:is(:hover, :focus-within) {
+        outline-color: var(--accent);
+        transform: translateY(-4px);
+    }
+
+    .levels>li:is(:hover, :focus-within)::before {
+        content: "▶ " counter(level, decimal-leading-zero) / "";
+        color: var(--accent);
+    }
+}
