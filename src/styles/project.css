@@ -13,11 +13,115 @@
 }
 
 .prose {
-    max-width: var(--measure);
+    --prose-max: none;
+    max-width: var(--prose-max);
 }
 
-.prose :is(h2, h3) {
+.prose .wu-section {
     margin-top: var(--space-5);
+}
+
+.prose h2 {
+    margin-top: 0;
+}
+
+.prose h3 {
+    margin-top: var(--space-4);
+}
+
+.wu-media {
+    display: grid;
+    gap: var(--space-3);
+    margin-block: var(--space-3);
+}
+
+.wu-figure {
+    margin: 0;
+}
+
+@media (width >=48rem) {
+    .wu-section[data-media] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(12rem, 36%);
+        column-gap: var(--space-5);
+        row-gap: 0;
+        align-items: start;
+    }
+
+    .wu-section[data-media]>* {
+        grid-column: 1;
+        min-width: 0;
+        margin-block: 0 var(--space-3);
+    }
+
+    .wu-section[data-media]>h3 {
+        margin-top: var(--space-4);
+    }
+
+    .wu-section[data-media]>.wu-media {
+        grid-column: 2;
+        grid-row: var(--row-start) / span var(--row-span);
+        margin-block: 0;
+    }
+}
+
+/* ---------- zoomable images and lightbox ---------- */
+.zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+    border-radius: var(--radius);
+}
+
+.zoom img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #fff;
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: visible;
+}
+
+.lightbox::backdrop {
+    background: rgb(0 0 0 / 0.85);
+}
+
+.lightbox img {
+    display: block;
+    margin-inline: auto;
+    width: auto;
+    height: auto;
+    max-width: min(95vw, 90rem);
+    max-height: 85vh;
+    border-radius: var(--radius);
+}
+
+.lightbox-caption {
+    margin: var(--space-2) 0 0;
+    text-align: center;
+    font-size: var(--text-sm);
+}
+
+.lightbox-close {
+    position: fixed;
+    top: var(--space-3);
+    right: var(--space-3);
 }
 
 .shot {

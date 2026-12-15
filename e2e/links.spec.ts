@@ -82,3 +82,44 @@ test('hero stack chips are readable in light mode', async ({ page }) => {
     const color = await chip.evaluate((el) => getComputedStyle(el).color)
     expect(color).not.toBe('rgb(255, 255, 255)')
 })
+
+test('write-up images: column on wide screens, in flow on narrow, full-width text elsewhere', async ({ page }) => {
+    for (const path of PAGES.filter((p) => p.startsWith('/projects/'))) {
+        await page.setViewportSize({ width: 1100, height: 900 })
+        await page.goto(path)
+
+        const withMedia = page.locator('.wu-section[data-media]').first()
+        if (await withMedia.count()) {
+            const text = await withMedia.locator(':scope > p').first().boundingBox()
+            const media = await withMedia.locator('.wu-media').first().boundingBox()
+            expect(media!.x).toBeGreaterThanOrEqual(text!.x + text!.width)
+
+            await page.setViewportSize({ width: 600, height: 900 })
+            const narrow = await withMedia.locator('.wu-media').first().boundingBox()
+            const narrowText = await withMedia.locator(':scope > p').first().boundingBox()
+            expect(Math.abs(narrow!.x - narrowText!.x)).toBeLessThan(2)
+            await page.setViewportSize({ width: 1100, height: 900 })
+        }
+
+        const plain = page.locator('.wu-section:not([data-media]) > p').first()
+        if (await plain.count()) {
+            const main = await page.locator('main').boundingBox()
+            const box = await plain.boundingBox()
+            expect(box!.width).toBeGreaterThan(main!.width - 80)
+        }
+    }
+})
+
+test('write-up images open a lightbox', async ({ page }) => {
+    for (const path of PAGES.filter((p) => p.startsWith('/projects/'))) {
+        await page.goto(path)
+        const zoom = page.locator('button.zoom').first()
+        if ((await zoom.count()) === 0) {
+            continue
+        }
+        await zoom.click()
+        await expect(page.locator('#lightbox')).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(page.locator('#lightbox')).toBeHidden()
+    }
+})

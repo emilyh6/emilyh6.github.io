@@ -4,7 +4,7 @@ summary: "Competition statistics platform: a 16-table relational schema and REST
 tracks: [web, software]
 primaryTrack: web
 tier: feature
-status: in-progress
+status: in-development
 role: Solo Developer
 stack: [C#, ASP.NET, EF Core, SQLite, React, TypeScript, ECharts]
 skills: [testing]
