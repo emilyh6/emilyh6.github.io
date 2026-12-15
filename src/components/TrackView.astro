@@ -20,7 +20,7 @@ const stack = topStack(projects);
 ---
 
 <TrackNav current={track} />
-<section class="hero">
+<section data-reveal style={1} class="hero">
   <p class="eyebrow">{SITE.name}</p>
   <h1>{TRACK_LABELS[track]}</h1>
   {stack.length > 0 && (
@@ -45,7 +45,7 @@ const stack = topStack(projects);
 ) : (
   <ul class="card-grid">
     {projects.map((p, i) => (
-      <li>
+      <li data-reveal style={`--i:${i + 2}`}>
         <ProjectCard id={p.id} data={p.data} track={track} index={i} />
       </li>
     ))}

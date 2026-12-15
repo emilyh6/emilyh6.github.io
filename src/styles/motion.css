@@ -1,4 +1,6 @@
-@view-transition { navigation: auto; }
+@view-transition {
+    navigation: auto;
+}
 
 @media (prefers-reduced-motion: no-preference) {
 
@@ -80,5 +82,25 @@
     from {
         transform: scale(var(--door-start, 0.25));
         opacity: 0;
+    }
+}
+
+/* ---------- web slide in ---------- */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-track="web"] [data-reveal] {
+        animation: slide-in 480ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+        animation-delay: calc(var(--i, 0) * 80ms);
     }
 }
