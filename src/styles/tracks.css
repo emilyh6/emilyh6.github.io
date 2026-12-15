@@ -19,14 +19,15 @@
 }
 
 [data-track="game"] .prompt {
-  font-family: var(--heading-font);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
 }
+
 [data-track="game"] .prompt::before {
-  content: "▶ " / "";
-  color: var(--accent);
+    content: "▶ " / "";
+    color: var(--accent);
 }
 
 [data-track="web"] {

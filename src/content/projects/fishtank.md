@@ -23,7 +23,7 @@ links:
 # media:
 #   video: [prompt: embed URL of your demo video, in the host's embed form]
 cover:
-   src: https://github.com/Tuna-Studio-UBC/FishTank/raw/main/doc/screenshots/spawns.png
+   src: ../../assets/projects/fishtank/cover.png
    alt: mid gameplay screenshot, the player is being cornered by enemies
 ---
 ## Overview

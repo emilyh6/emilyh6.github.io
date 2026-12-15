@@ -106,10 +106,20 @@
 }
 
 /* ---------- game level select ----------*/
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    [data-track="game"] .card {
-        transition-timing-function: steps(3, end);
-        animation-timing-function: steps(4, end);
+    [data-track="game"] [data-reveal] {
+        animation: fade-in 400ms ease-in-out backwards;
+        animation-delay: calc(var(--i, 0) * 70ms);
     }
 
     [data-track="game"] .card:active {
@@ -119,11 +129,6 @@
 
     .levels>li {
         transition: transform 120ms, outline-color 120ms;
-    }
-
-    html[data-track="game"] [data-reveal] {
-        animation: slide-in 400ms steps(5, end) backwards;
-        animation-delay: calc(var(--i, 0) * 100ms);
     }
 }
 
