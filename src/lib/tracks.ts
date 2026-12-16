@@ -30,4 +30,15 @@ export const TRACK_FACTS: Record<Track, { value: string; label: string }[]> = {
     { value: '3', label: 'chart types in the Dance League frontend' },
     { value: '47', label: 'Vitest cases on chart aggregation logic' },
   ],
-};
+}
+
+export const TRACK_STACK_HIDDEN: Record<Track, readonly string[]> = {
+  software: ["Godot", "GDScript"],
+  game: ["TypeScript", "React"],
+  web: ["ASP.Net", "EF Core"],
+}
+
+export function isStackVisible(track: Track, tech: string): boolean {
+  const t = tech.trim().toLowerCase()
+  return !TRACK_STACK_HIDDEN[track].some((h) => h.trim().toLowerCase() === t)
+}

@@ -4,6 +4,7 @@ import {
   TRACK_LABELS,
   TRACK_HEADLINES,
   TRACK_FACTS,
+  isStackVisible,
   type Track,
 } from "../lib/tracks";
 import { SITE } from "../lib/site";
@@ -16,7 +17,15 @@ interface Props {
 }
 const { track } = Astro.props;
 const projects = projectsForTrack(await getCollection("projects"), track);
-const stack = topStack(projects);
+const stack = topStack(
+  projects.map((p) => ({
+    ...p,
+    data: {
+      ...p.data,
+      stack: p.data.stack.filter((s) => isStackVisible(track, s)),
+    },
+  })),
+)
 ---
 
 <TrackNav current={track} />
@@ -24,7 +33,7 @@ const stack = topStack(projects);
   <p class="eyebrow">{SITE.name}</p>
   <h1>{TRACK_LABELS[track]}</h1>
   {stack.length > 0 && (
-    <ul class="chips hero-stack" aria-label="Most used across these projects">
+    <ul class="chips hero-stack" aria-label="Key technologies used">
       {stack.map((s) => (
         <li>{s}</li>
       ))}
@@ -40,7 +49,9 @@ const stack = topStack(projects);
     ))}
   </dl>
 </section>
-{track === "game" && projects.length > 0 && <p class="prompt">Select a project</p>}
+{track === "game" && projects.length > 0 && (
+  <p class="prompt">Select a project</p>
+)}
 {projects.length === 0 ? (
   <p>No projects here yet.</p>
 ) : (
