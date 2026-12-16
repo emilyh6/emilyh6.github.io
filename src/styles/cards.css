@@ -122,6 +122,11 @@
     color: var(--text);
 }
 
+[data-track="software"] .chips li {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
 .badge {
     align-self: flex-start;
     padding: 0.3rem 0.55rem;
@@ -133,6 +138,18 @@
 
 .badge[data-status="in-development"] {
     border-style: dashed;
+}
+
+[data-track="software"] .badge {
+    border-radius: var(--radius);
+}
+
+[data-track="software"] .badge::before {
+    content: "● " / "";
+}
+
+[data-track="software"] .badge[data-status="in-development"]::before {
+    content: "○ " / "";
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -254,7 +271,7 @@
             -webkit-line-clamp: 3;
             font-size: clamp(1rem, 2.4cqi, 1.15rem);
         }
-        
+
         .card .chips {
             max-height: 3.4rem;
         }
@@ -265,4 +282,13 @@
             aspect-ratio: 2 / 1;
         }
     }
+}
+
+[data-track="software"] .card .meta {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+[data-track="software"] .card .meta::before {
+    content: "// " / "";
 }

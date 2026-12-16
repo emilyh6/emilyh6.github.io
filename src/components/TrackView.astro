@@ -10,6 +10,7 @@ import { SITE } from "../lib/site";
 import { projectsForTrack, topStack } from "../lib/projects";
 import TrackNav from "./TrackNav.astro";
 import ProjectCard from "./ProjectCard.astro";
+import StackMatrix from "./StackMatrix.astro";
 interface Props {
   track: Track;
 }
@@ -51,3 +52,4 @@ const stack = topStack(projects);
     ))}
   </ul>
 )}
+{track === "software" && <StackMatrix projects={projects} track={track} />}

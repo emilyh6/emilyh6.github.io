@@ -68,24 +68,3 @@
         --accent-soft: oklch(0.27 0.05 var(--hue, 255));
     }
 }
-
-/* ---------- game level select ---------- */
-.levels {
-    counter-reset: level;
-}
-
-.levels>li {
-    counter-increment: level;
-    border-radius: var(--radius);
-    outline: 3px solid transparent;
-    outline-offset: 4px;
-}
-
-.levels>li::before {
-    content: counter(level, decimal-leading-zero) / "";
-    display: block;
-    margin-block-end: 0.5rem;
-    font-family: ui-monospace, monospace;
-    font-size: 0.875rem;
-    color: var(--muted);
-}

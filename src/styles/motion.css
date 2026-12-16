@@ -121,18 +121,29 @@
         animation: fade-in 400ms ease-in-out backwards;
         animation-delay: calc(var(--i, 0) * 70ms);
     }
-
-    [data-track="game"] .card:active {
-        box-shadow: 0 0 0 var(--accent);
-        transform: translate(4px, 4px);
-    }
-
-    .levels>li {
-        transition: transform 120ms, outline-color 120ms;
-    }
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .levels {
+        counter-reset: level;
+    }
+
+    .levels>li {
+        counter-increment: level;
+        border-radius: var(--radius);
+        outline: 3px solid transparent;
+        outline-offset: 4px;
+    }
+
+    .levels>li::before {
+        content: counter(level, decimal-leading-zero) / "";
+        display: block;
+        margin-block-end: 0.5rem;
+        font-family: ui-monospace, monospace;
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
     .levels>li:is(:hover, :focus-within) {
         outline-color: var(--accent);
         transform: translateY(-4px);
@@ -141,5 +152,16 @@
     .levels>li:is(:hover, :focus-within)::before {
         content: "▶ " counter(level, decimal-leading-zero) / "";
         color: var(--accent);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .levels>li {
+        transition: transform 120ms, outline-color 120ms;
+    }
+
+    [data-track="game"] .card:active {
+        box-shadow: 0 0 0 var(--accent);
+        transform: translate(4px, 4px);
     }
 }
