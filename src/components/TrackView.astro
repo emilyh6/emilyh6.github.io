@@ -1,32 +1,66 @@
 ---
-import { getCollection } from 'astro:content';
-import { TRACK_LABELS, TRACK_HEADLINES, TRACK_FACTS, type Track } from '../lib/tracks';
-import { SITE } from '../lib/site';
-import { projectsForTrack } from '../lib/projects';
-import TrackNav from './TrackNav.astro';
-import ProjectCard from './ProjectCard.astro';
-
-interface Props { track: Track }
+import { getCollection } from "astro:content";
+import {
+  TRACK_LABELS,
+  TRACK_HEADLINES,
+  TRACK_FACTS,
+  isStackVisible,
+  type Track,
+} from "../lib/tracks";
+import { SITE } from "../lib/site";
+import { projectsForTrack, topStack } from "../lib/projects";
+import TrackNav from "./TrackNav.astro";
+import ProjectCard from "./ProjectCard.astro";
+import StackMatrix from "./StackMatrix.astro";
+interface Props {
+  track: Track;
+}
 const { track } = Astro.props;
-const projects = projectsForTrack(await getCollection('projects'), track);
+const projects = projectsForTrack(await getCollection("projects"), track);
+const stack = topStack(
+  projects.map((p) => ({
+    ...p,
+    data: {
+      ...p.data,
+      stack: p.data.stack.filter((s) => isStackVisible(track, s)),
+    },
+  })),
+)
 ---
+
 <TrackNav current={track} />
-<section class="hero">
+<section data-reveal style="--i:1" class="hero">
   <p class="eyebrow">{SITE.name}</p>
   <h1>{TRACK_LABELS[track]}</h1>
+  {stack.length > 0 && (
+    <ul class="chips hero-stack" aria-label="Key technologies used">
+      {stack.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ul>
+  )}
   <p class="lede">{TRACK_HEADLINES[track]}</p>
   <dl class="facts">
     {TRACK_FACTS[track].map((f) => (
-    <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
     ))}
   </dl>
 </section>
+{track === "game" && projects.length > 0 && (
+  <p class="prompt">Select a project</p>
+)}
 {projects.length === 0 ? (
   <p>No projects here yet.</p>
 ) : (
-  <ul class="card-grid">
+  <ul class:list={["card-grid", { levels: track === "game" }]}>
     {projects.map((p, i) => (
-      <li><ProjectCard id={p.id} data={p.data} track={track} index={i} /></li>
+      <li data-reveal style={`--i:${i + 2}`}>
+        <ProjectCard id={p.id} data={p.data} track={track} index={i} />
+      </li>
     ))}
   </ul>
 )}
+{track === "software" && <StackMatrix projects={projects} track={track} />}

@@ -1,0 +1,39 @@
+<dialog id="lightbox" class="lightbox" aria-label="Enlarged image">
+  <img id="lightbox-img" alt="" />
+  <p id="lightbox-caption" class="lightbox-caption" hidden></p>
+  <button type="button" class="btn lightbox-close">Close</button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox')
+  if (dialog) {
+    const big = dialog.querySelector<HTMLImageElement>('#lightbox-img')!
+    const caption = dialog.querySelector<HTMLElement>('#lightbox-caption')!
+    let opener: HTMLElement | null = null
+
+    document.querySelectorAll<HTMLImageElement>('.prose img, .shot').forEach((img) => {
+      if (img.closest('a, button')) {
+        return
+      }
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'zoom'
+      button.setAttribute('aria-label', img.alt ? `View larger: ${img.alt}` : 'View larger')
+      img.replaceWith(button)
+      button.append(img)
+
+      button.addEventListener('click', () => {
+        opener = button
+        big.src = img.currentSrc || img.src
+        big.alt = img.alt
+        caption.textContent = img.alt
+        caption.hidden = !img.alt
+        dialog.showModal()
+      })
+    })
+
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close() })
+    dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close())
+    dialog.addEventListener('close', () => { big.removeAttribute('src'); opener?.focus() })
+  }
+</script>

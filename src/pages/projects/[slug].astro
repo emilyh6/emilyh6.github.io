@@ -7,6 +7,7 @@ import MediaEmbed from "../../components/MediaEmbed.astro";
 import { TRACK_LABELS } from "../../lib/tracks";
 import { Image } from "astro:assets";
 import { SITE } from "../../lib/site";
+import Lightbox from "../../components/Lightbox.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -106,6 +107,7 @@ const linkLabels = {
       <Content />
     </div>
   </article>
+  <Lightbox />
 </BaseLayout>
 
 <script>

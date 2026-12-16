@@ -1,0 +1,85 @@
+---
+import { isStackVisible, type Track } from "../lib/tracks";
+import type { projectsForTrack } from "../lib/projects";
+
+interface Props {
+    projects: ReturnType<typeof projectsForTrack>;
+    track: Track;
+}
+const { projects, track } = Astro.props;
+
+// MATRIX CUSTOMIZATION
+const MIN_PROJECTS = 5;
+const MAX_ROWS = 12;
+const MIN_COUNT = 2;
+
+// lowercase variant -> display name. Fill where two spellings of one tool exist.
+const ALIASES: Record<string, string> = {};
+
+const techs = new Map<string, { name: string; ids: Set<string> }>();
+for (const p of projects) {
+    for (const raw of p.data.stack) {
+        if (!isStackVisible(track, raw)) {
+            continue;
+        }
+        const name = ALIASES[raw.trim().toLowerCase()] ?? raw.trim();
+        const key = name.toLowerCase();
+        const entry = techs.get(key) ?? { name, ids: new Set<string>() };
+        entry.ids.add(p.id);
+        techs.set(key, entry);
+    }
+}
+const rows = [...techs.values()]
+    .filter((t) => t.ids.size >= MIN_COUNT)
+    .sort((a, b) => b.ids.size - a.ids.size || a.name.localeCompare(b.name))
+    .slice(0, MAX_ROWS);
+const show = projects.length >= MIN_PROJECTS && rows.length > 0;
+---
+
+{show && (
+    <section class="matrix">
+        <h2 id="matrix-h">Stack at a glance</h2>
+        <div
+            class="matrix-scroll"
+            tabindex="0"
+            role="region"
+            aria-labelledby="matrix-h"
+        >
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">
+                            <span class="matrix-sr">Technology</span>
+                        </th>
+                        {projects.map((p) => (
+                            <th scope="col">
+                                <a href={`/projects/${p.id}?from=${track}`}>
+                                    {p.data.title}
+                                </a>
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map((t) => (
+                        <tr>
+                            <th scope="row">{t.name}</th>
+                            {projects.map((p) => (
+                                <td>
+                                    {t.ids.has(p.id) ? (
+                                        <>
+                                            <span aria-hidden="true">✓</span>
+                                            <span class="matrix-sr">Used</span>
+                                        </>
+                                    ) : (
+                                        <span class="matrix-sr">Not used</span>
+                                    )}
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
+)}

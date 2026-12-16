@@ -27,3 +27,14 @@ export function resolveForTrack(data: ProjectData, track: Track) {
     highlights: o?.highlights ?? data.highlights,
   }
 }
+
+export function topStack<T extends { data: ProjectData }>(entries: T[], limit = 6): string[] {
+  const counts = new Map<string, number>()
+  for (const e of entries) {
+    for (const s of new Set(e.data.stack)) counts.set(s, (counts.get(s) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([name]) => name)
+}

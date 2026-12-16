@@ -59,6 +59,7 @@ const shareAlt = image ? imageAlt || title : `${SITE.name}, portfolio`;
         if (!e.viewTransition) {
           return;
         }
+        e.viewTransition.ready.catch(() => {});
         let door = null;
         try {
           door = JSON.parse(sessionStorage.getItem("door") || "null");

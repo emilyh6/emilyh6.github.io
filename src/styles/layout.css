@@ -83,12 +83,36 @@
     background: var(--hero-bg), var(--surface);
 }
 
+.hero .hero-stack {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    max-height: none;
+    overflow: visible;
+}
+
+.hero .hero-stack li {
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--text);
+    border: 1px solid color-mix(in oklch, var(--accent) 35%, transparent);
+    font: var(--text-sm) / 1 var(--font-mono);
+}
+
 .eyebrow {
     margin: 0 0 var(--space-3);
     color: var(--accent);
     font: 600 var(--text-sm) / 1 var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
+}
+
+[data-track="software"] .eyebrow::before {
+    content: "// " / "";
 }
 
 .lede {
@@ -136,6 +160,34 @@
     max-width: 18ch;
     color: var(--muted);
     font-size: var(--text-sm);
+}
+
+[data-track="game"] .facts>div {
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 0.5rem 0.75rem;
+}
+
+[data-track="game"] .facts dt {
+    font-family: var(--heading-font);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+[data-track="game"] .facts dd {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    margin: 0;
+}
+
+[data-track="software"] .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+[data-track="software"] .facts dt::after {
+    content: ":" / "";
 }
 
 /* ---------- home: doors ---------- */
@@ -239,4 +291,66 @@
 .door:has(a:focus-visible) .door-frame {
     outline: 3px solid var(--accent);
     outline-offset: 4px;
+}
+
+/* ----------- matrix ----------*/
+.matrix {
+    margin-block-start: 3rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.matrix-scroll {
+    position: relative;
+    overflow-x: auto;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.matrix table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 36rem;
+}
+
+.matrix th,
+.matrix td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+
+.matrix thead th {
+    font-size: 0.8125rem;
+    vertical-align: bottom;
+    min-width: 7rem;
+}
+
+.matrix tbody th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    white-space: nowrap;
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--surface);
+}
+
+.matrix td {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.matrix tbody tr:last-child>* {
+    border-bottom: 0;
+}
+
+.matrix-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

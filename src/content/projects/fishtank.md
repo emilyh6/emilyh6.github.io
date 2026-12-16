@@ -22,9 +22,9 @@ links:
   repo: https://github.com/Tuna-Studio-UBC/FishTank
 # media:
 #   video: [prompt: embed URL of your demo video, in the host's embed form]
-# cover:
-#   src: ../../assets/projects/fishtank/cover.png
-#   alt: [prompt: describe the cover image]
+cover:
+   src: ../../assets/projects/fishtank/cover.png
+   alt: mid gameplay screenshot, the player is being cornered by enemies
 ---
 ## Overview
 
@@ -32,17 +32,17 @@ FISHTANK is a complete game that a team of 6 shipped in a three-month cycle, wri
 
 FISHTANK is a 2D top-down bullet-hell set in an aquatic map where players must be the last one standing in each level through wave after waves of enemies by dodging their attacks and shooting them back. Players are given stat upgrades between levels and may even encounter boss enemies in special levels.
 
-## My role
+## My Role
 
 I specialized in the NPC AI, designing and implementing their Sense-Think-Act system, implementing A* pathfinding, and the data-driven system to configure data like name, health, speed, and behaviour pattern at compile time and used during initialization functions. This data-driven pattern was later adopted by my teammates for levels, pickups, and obstacles.
 
-## The challenge
+## The Challenge
 
 My biggest challenge was incorporating Bezier Curves to the enemy movement. My team initially requested I implement it into every enemy type, but with the tight corridors of certain maps and the quick schedule of our milestones, I had a hard time finding a way to make every enemy move on Bezier Curves. So I compromised and created a single patrolling enemy type that circled the outer areas of the maps in a closed circuit of Bezier Curves, the curves calculated in the map initialization according to dimensions and wall pattern.
 
-## How it works
+## How It Works
 
-### NPC behavior
+### NPC Behavior
 
 NPC AI follows a Sense-Think-Act architecture across all 7 types. When a player enters their detection, they follow or attack depending on behaviour pattern and distance.
 
@@ -56,6 +56,6 @@ Linked types: Mother and Child are a special combo of enemy types where they mus
 
 The team shipped a complete game within the three-month cycle. It scored 95/100, and players claim it is addicting.
 
-## What I would change
+## What I Would Change
 
 If given more time, I'd like the chance to implement Bezier Curves to all enemies to simulate underwater movement better.

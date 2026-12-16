@@ -18,11 +18,16 @@
     --hero-bg: repeating-conic-gradient(color-mix(in oklch, var(--accent) 14%, transparent) 0% 25%, transparent 0% 50%) 0 0 / 2.5rem 2.5rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    [data-track="game"] .card {
-        transition-timing-function: steps(3, end);
-        animation-timing-function: steps(4, end);
-    }
+[data-track="game"] .prompt {
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+[data-track="game"] .prompt::before {
+    content: "▶ " / "";
+    color: var(--accent);
 }
 
 [data-track="web"] {
